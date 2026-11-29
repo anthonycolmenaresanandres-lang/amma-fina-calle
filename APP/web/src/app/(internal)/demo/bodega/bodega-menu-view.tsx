@@ -28,7 +28,7 @@ export function BodegaMenuView({ menu, localFixture = false, deploymentCommit }:
       menu={<BodegaMenuItems menu={menu} />}
       game={<section className={styles.sessionsTeaser} aria-labelledby="fall-rush-title">
           <Image src="/assets/bodega/fall/cereal-bites.webp" alt="" width={120} height={120} sizes="(max-width: 700px) 72px, 100px" />
-          <div><h2 id="fall-rush-title">Bodega Vibra</h2><p>Es que no entienden la vibra. Five fast rounds. Catch café finds and avoid Bad Vibes.</p></div>
+          <div><h2 id="fall-rush-title">Bodega Vibra</h2><p>Es que no entienden la vibra. Five fast rounds. Catch café finds and avoid Bad Vibes.</p><div className={styles.visitLinks}><a href="https://bodegacafe757.com/site?location=holland">Play Bodega Dash</a></div></div>
           <BodegaVibraLink />
         </section>}
       visit={<section className={styles.hours} id="hours" aria-labelledby="visit-title">
