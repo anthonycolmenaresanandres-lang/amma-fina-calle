@@ -19,9 +19,14 @@ assert.match(section, /Virginia Beach Boulevard/);
 assert.equal((section.match(/<a[ >]/g) ?? []).length, 1);
 assert.ok(section.includes('href="' + arcadeUrl + '"'));
 assert.match(section, /Play Bodega Dash/);
+assert.equal(arcadeUrl, "https://bodegacafe757.com/site?location=boulevard");
+const hollandMenu = fs.readFileSync("src/app/(internal)/demo/bodega/bodega-menu-view.tsx", "utf8");
+assert.equal((hollandMenu.match(/Play Bodega Dash/g) ?? []).length, 1);
+assert.ok(hollandMenu.includes('<a href="https://bodegacafe757.com/site?location=holland">Play Bodega Dash</a>'));
+assert.match(hollandMenu, /<BodegaVibraLink \/>/);
 const previewPath = process.argv[2];
 if (previewPath) {
   const style = fs.readFileSync("src/app/m/bodega-location-2/second-location.css", "utf8");
-  fs.writeFileSync(previewPath, `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bodega Caf� | Location 02 menu</title><style>body{margin:0}${style}</style></head><body>${section}</body></html>`);
+  fs.writeFileSync(previewPath, `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bodega Café | Location 02 menu</title><style>body{margin:0}${style}</style></head><body>${section}</body></html>`);
 }
 console.log("Bodega location 02: exact signature-only menu verified.");

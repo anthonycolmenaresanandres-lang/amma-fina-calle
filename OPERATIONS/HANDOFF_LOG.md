@@ -3843,3 +3843,7 @@ Anthony explicitly approved implementing/testing/releasing El Mariachi tracking 
 2026-11-25 IN | Codex | Bodega Location 02 public menu release preparation on separate feature worktree. Prepare the standard PR for Anthony; no collateral client changes.
 
 2026-11-25 OUT | Codex | Isolated Location 02 publication route and regression test. Scope leaves Holland Road and site configuration unchanged. Exact signature test and targeted lint passed. Hold for PR checks and Anthony to merge; verify both public routes afterward.
+
+2026-11-29 IN | Codex | Prepare both location-specific Bodega Dash links on PR #372.
+
+2026-11-29 OUT | Codex | Holland gets a single new link beside Vibra; Boulevard points to its branded location selector. The five signature items, existing menu paths, games, and operational integrations remain unchanged. No merge or production configuration update. Branded game routes should be checked before the owner merges.

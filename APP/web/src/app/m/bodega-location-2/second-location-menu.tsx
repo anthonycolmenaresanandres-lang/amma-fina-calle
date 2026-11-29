@@ -9,7 +9,7 @@ export const signatureItems = [
   { name: "La Isla", description: "Espresso, mocha & coconut" },
   { name: "Canela Love", description: "Espresso, cinnamon & nutmeg" },
 ] as const;
-export const arcadeUrl = "https://bodega-boulevard-arcade.thony.chatgpt.site/";
+export const arcadeUrl = "https://bodegacafe757.com/site?location=boulevard";
 export const sealPath = "/assets/bodega/review/bodega-round-seal-review.webp";
 
 export function SecondLocationMenu({ seal = sealPath }: { seal?: string }) {
@@ -19,7 +19,7 @@ export function SecondLocationMenu({ seal = sealPath }: { seal?: string }) {
         {/* Existing Bodega seal. The nearby wordmark repeats the same accessible name. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={seal} width="88" height="88" alt="" className="bodega-second__seal" />
-        <p className="bodega-second__brand">Bodega Caf�</p>
+        <p className="bodega-second__brand">Bodega Café</p>
         <p className="bodega-second__tag">Location 02 &middot; Virginia Beach Boulevard</p>
       </header>
       <section className="bodega-second__menu" aria-labelledby="bodega-signature-title">

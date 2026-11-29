@@ -1419,3 +1419,6 @@ Scope: isolated local preview with no production link or changes to Holland Road
 
 ## Bodega Café Location 02 public menu | 2026-11-25
 Anthony directly requested publication of the separate signatures-only page. Prepare PR from current deployed main; existing Holland Road, ordering, address/hours/prices, Square, QR, analytics, billing, access and settings stay untouched. Follow the checked PR workflow, no direct main push.
+
+## [ ] 2026-11-29 Bodega Dash menu links for both locations
+Update PR #372 only. Add the Holland Dash link beside the existing Vibra section without replacing Vibra, and point Boulevard to its branded location link. Keep 5650 as owner-supplied context; do not publish an unverified tenant address, opening date, or suite. No change to printed QR destinations, game assets, production settings, or main. Wait for branded game routes and green checks before owner merge.
