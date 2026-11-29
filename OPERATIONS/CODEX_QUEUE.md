@@ -1425,3 +1425,6 @@ Update PR #372 only. Add the Holland Dash link beside the existing Vibra section
 
 ## [ ] Bodega menu visual alignment and Bodega Dash launch controls
 Prepare one branch from current main. Remove Vibra controls from the Holland menu only, not the game route. Use the branded menu shell, real existing Bodega graphics, and one location-specific Dash CTA per page while retaining five Boulevard signatures, URLs, and printed QR destinations. Keep address, hours, ordering, and operational changes outside scope.
+
+## [ ] Float Play Bodega Dash at both cafés
+Anthony requests the previous floating placement and approved checked release. Keep one existing pier poster link per menu, reserve safe-area space and retain keyboard focus visibility. No route, menu, QR, art, game or tenant changes.

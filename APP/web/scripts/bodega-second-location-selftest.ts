@@ -7,6 +7,7 @@ const read = (file: string) => readFileSync(file, "utf8");
 const holland = read(`${root}/bodega-menu-view.tsx`);
 const nav = read(`${root}/bodega-menu-nav.tsx`);
 const dash = read(`${root}/bodega-dash-link.tsx`);
+const dashStyle = read(`${root}/bodega-dash-link.module.css`);
 const boulevard = read(`${boulevardPath}/second-location-menu.tsx`);
 const meta = read(`${boulevardPath}/page.tsx`);
 assert.match(holland, /<VenueMenuLayout/);
@@ -20,6 +21,12 @@ assert.match(dash, /boulevard: "https:\/\/bodegacafe757\.com\/site\?location=bou
 assert.equal((dash.match(/<a /g) ?? []).length, 1);
 assert.match(dash, /href=\{bodegaDashUrls\[location\]\}/);
 assert.match(dash, />Play Bodega Dash</);
+assert.match(dashStyle, /\.poster\s*\{[\s\S]*?position: fixed;/);
+for (const edge of ["left", "right", "bottom"]) {
+  assert.ok(dashStyle.includes(`safe-area-inset-${edge}`), `Missing ${edge} safe-area protection`);
+}
+assert.match(dashStyle, /scroll-padding-bottom/);
+assert.match(dashStyle, /\.poster:focus-visible/);
 assert.equal((boulevard.match(/<BodegaDashLink location="boulevard"/g) ?? []).length, 1);
 assert.match(boulevard, /<VenueMenuLayout/);
 assert.match(boulevard, /<VenueMenuSection id="signature-cafecito"/);
