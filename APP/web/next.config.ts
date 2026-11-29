@@ -15,6 +15,16 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/site",
+        has: [{ type: "host", value: "(?:www[.])?bodegacafe757[.]com" }],
+        destination: "https://bodega-boulevard-arcade.thony.chatgpt.site/",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
