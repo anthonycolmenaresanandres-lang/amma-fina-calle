@@ -3851,3 +3851,7 @@ Anthony explicitly approved implementing/testing/releasing El Mariachi tracking 
 IN | Codex | Prepare matched Bodega menus with one location-aware arcade CTA each, based on current main.
 
 OUT | Codex | Shared Bodega Dash link, real logo/menu art on Boulevard, and scoped social metadata. Exact tests wired into existing web CI. Holland menu catalog and original game route preserved. No production merge, QR, or settings changes.
+
+IN | Codex | Move the existing Play Bodega Dash poster to the fixed low corner on both Bodega menus.
+
+OUT | Codex | Kept one shared location-aware CTA per menu. Reused the existing shell and form layering, with a smaller mobile inset and focus scroll clearance. Existing menu content, graphic, destinations and assets unchanged. Validate the checked PR before owner-authorized release.
