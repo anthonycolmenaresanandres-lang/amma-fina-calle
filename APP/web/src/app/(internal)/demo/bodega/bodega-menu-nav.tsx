@@ -1,5 +1,4 @@
 import { VenueMenuNav, type VenueMenuNavSection } from "@/venue-menu/VenueMenuNav";
-import { BodegaVibraLink } from "./bodega-vibra-link";
 
 const sections: VenueMenuNavSection[] = [
   { id: "fall-sessions", label: "Fall" },
@@ -13,5 +12,5 @@ const sections: VenueMenuNavSection[] = [
 ];
 
 export function BodegaMenuNav() {
-  return <VenueMenuNav sections={sections} floatingAction={<BodegaVibraLink floating />} />;
+  return <VenueMenuNav sections={sections} floatingAction={null} />;
 }

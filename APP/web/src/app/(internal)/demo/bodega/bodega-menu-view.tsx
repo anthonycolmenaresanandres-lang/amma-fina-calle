@@ -1,7 +1,6 @@
-import Image from "next/image";
 import HalloweenSkin from "@/components/seasonal/HalloweenSkin";
 import { BodegaMenuNav } from "./bodega-menu-nav";
-import { BodegaVibraLink } from "./bodega-vibra-link";
+import { BodegaDashLink } from "./bodega-dash-link";
 import { BodegaGuestNoteForm } from "./bodega-guest-note-form";
 import { publishedBusinessDetails } from "./menu-draft";
 import { BodegaSignalLogo } from "./bodega-signal-logo";
@@ -21,16 +20,12 @@ export function BodegaMenuView({ menu, localFixture = false, deploymentCommit }:
       brandName="Bodega Cafe"
       brand={<><HalloweenSkin brand="bodega" /><BodegaSignalLogo /></>}
       nav={<BodegaMenuNav />}
-      featured={<>{localFixture ? <p className={styles.sectionNote} role="status">Local test only · Availability and order below are fixtures. No live changes.</p> : null}<FallSessions drinks={menu.seasonal} />{menu.state.mode === "fallback" ? <p className={styles.sectionNote} role="status">Live availability could not be confirmed. Ask the café team about current availability.</p> : null}</>}
+      featured={<><BodegaDashLink location="holland" />{localFixture ? <p className={styles.sectionNote} role="status">Local test only · Availability and order below are fixtures. No live changes.</p> : null}<FallSessions drinks={menu.seasonal} />{menu.state.mode === "fallback" ? <p className={styles.sectionNote} role="status">Live availability could not be confirmed. Ask the café team about current availability.</p> : null}</>}
       readback={menu.state.mode === "off" ? undefined : { source: "bodega-controls-v1", mode: menu.state.mode, manifest: BODEGA_MANIFEST.hash, version: menu.state.snapshot?.snapshot_version, deploymentCommit }}
       skipHref="#bodega-classics"
       skipLabel="Skip to menu prices"
       menu={<BodegaMenuItems menu={menu} />}
-      game={<section className={styles.sessionsTeaser} aria-labelledby="fall-rush-title">
-          <Image src="/assets/bodega/fall/cereal-bites.webp" alt="" width={120} height={120} sizes="(max-width: 700px) 72px, 100px" />
-          <div><h2 id="fall-rush-title">Bodega Vibra</h2><p>Es que no entienden la vibra. Five fast rounds. Catch café finds and avoid Bad Vibes.</p><div className={styles.visitLinks}><a href="https://bodegacafe757.com/site?location=holland">Play Bodega Dash</a></div></div>
-          <BodegaVibraLink />
-        </section>}
+      game={null}
       visit={<section className={styles.hours} id="hours" aria-labelledby="visit-title">
           <div>
             <h2 id="visit-title">Visit</h2>

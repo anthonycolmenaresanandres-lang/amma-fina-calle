@@ -1,3 +1,4 @@
+import "./bodega-second-location-selftest";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
