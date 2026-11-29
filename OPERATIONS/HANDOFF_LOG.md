@@ -3847,3 +3847,7 @@ Anthony explicitly approved implementing/testing/releasing El Mariachi tracking 
 2026-11-29 IN | Codex | Prepare both location-specific Bodega Dash links on PR #372.
 
 2026-11-29 OUT | Codex | Holland gets a single new link beside Vibra; Boulevard points to its branded location selector. The five signature items, existing menu paths, games, and operational integrations remain unchanged. No merge or production configuration update. Branded game routes should be checked before the owner merges.
+
+IN | Codex | Prepare matched Bodega menus with one location-aware arcade CTA each, based on current main.
+
+OUT | Codex | Shared Bodega Dash link, real logo/menu art on Boulevard, and scoped social metadata. Exact tests wired into existing web CI. Holland menu catalog and original game route preserved. No production merge, QR, or settings changes.

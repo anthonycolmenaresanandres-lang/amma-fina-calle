@@ -1,32 +1,39 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import React from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { SecondLocationMenu, arcadeUrl, sealPath, signatureItems } from "../src/app/m/bodega-location-2/second-location-menu";
+import { readFileSync, existsSync } from "node:fs";
 
-assert.deepEqual(signatureItems.map(({ name }) => name), [
+const root = "src/app/(internal)/demo/bodega";
+const boulevardPath = "src/app/m/bodega-location-2";
+const read = (file: string) => readFileSync(file, "utf8");
+const holland = read(`${root}/bodega-menu-view.tsx`);
+const nav = read(`${root}/bodega-menu-nav.tsx`);
+const dash = read(`${root}/bodega-dash-link.tsx`);
+const boulevard = read(`${boulevardPath}/second-location-menu.tsx`);
+const meta = read(`${boulevardPath}/page.tsx`);
+assert.match(holland, /<VenueMenuLayout/);
+assert.match(holland, /<BodegaSignalLogo/);
+assert.match(holland, /<BodegaMenuItems menu=\{menu\}/);
+assert.equal((holland.match(/<BodegaDashLink location="holland"/g) ?? []).length, 1);
+assert.doesNotMatch(holland + nav, /BodegaVibraLink|fall-rush-title|bodega-sessions-review/);
+assert.ok(existsSync(`${root}/bodega-vibra-link.tsx`));
+assert.match(dash, /holland: "https:\/\/bodegacafe757\.com\/site\?location=holland"/);
+assert.match(dash, /boulevard: "https:\/\/bodegacafe757\.com\/site\?location=boulevard"/);
+assert.equal((dash.match(/<a /g) ?? []).length, 1);
+assert.match(dash, /href=\{bodegaDashUrls\[location\]\}/);
+assert.match(dash, />Play Bodega Dash</);
+assert.equal((boulevard.match(/<BodegaDashLink location="boulevard"/g) ?? []).length, 1);
+assert.match(boulevard, /<VenueMenuLayout/);
+assert.match(boulevard, /<VenueMenuSection id="signature-cafecito"/);
+assert.match(boulevard, /<BodegaSignalLogo/);
+assert.deepEqual([...boulevard.matchAll(/\bname: "([^"]+)"/g)].map((match) => match[1]), [
   "Bodega Cat", "Spanish Latte", "Coco Loco", "La Isla", "Canela Love",
 ]);
-const seal = fs.readFileSync(path.join("public", sealPath)).toString("base64");
-const section = renderToStaticMarkup(React.createElement(SecondLocationMenu, { seal: "data:image/webp;base64," + seal }));
-assert.equal((section.match(/<li>/g) ?? []).length, 5);
-assert.doesNotMatch(section, /Holland|Bodega Bites|Matcha|Autumn Brew|Checkout|\$\d/i);
-assert.match(section, /Location 02/);
-assert.match(section, /Online ordering is not available/);
-assert.doesNotMatch(section, /Draft for review|Menu preview|<button[ >]|<form[ >]/i);
-assert.match(section, /Virginia Beach Boulevard/);
-assert.equal((section.match(/<a[ >]/g) ?? []).length, 1);
-assert.ok(section.includes('href="' + arcadeUrl + '"'));
-assert.match(section, /Play Bodega Dash/);
-assert.equal(arcadeUrl, "https://bodegacafe757.com/site?location=boulevard");
-const hollandMenu = fs.readFileSync("src/app/(internal)/demo/bodega/bodega-menu-view.tsx", "utf8");
-assert.equal((hollandMenu.match(/Play Bodega Dash/g) ?? []).length, 1);
-assert.ok(hollandMenu.includes('<a href="https://bodegacafe757.com/site?location=holland">Play Bodega Dash</a>'));
-assert.match(hollandMenu, /<BodegaVibraLink \/>/);
-const previewPath = process.argv[2];
-if (previewPath) {
-  const style = fs.readFileSync("src/app/m/bodega-location-2/second-location.css", "utf8");
-  fs.writeFileSync(previewPath, `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bodega Café | Location 02 menu</title><style>body{margin:0}${style}</style></head><body>${section}</body></html>`);
+assert.match(boulevard, /items=\{\[\.\.\.signatureItems\]\}/);
+assert.doesNotMatch(boulevard, /BodegaMenuItems|BodegaMenuNav|FallSessions|Holland|publishedBusinessDetails|BodegaGuestNoteForm|priceLabel|\$\d|<form/);
+for (const asset of ["review/bodega-round-seal-review.webp", "menu/premium/cafecito.webp"]) {
+  assert.ok(existsSync(`public/assets/bodega/${asset}`), `Missing Bodega asset: ${asset}`);
 }
-console.log("Bodega location 02: exact signature-only menu verified.");
+assert.match(meta, /siteName: "Bodega Café"/);
+assert.match(meta, /canonical: url/);
+assert.match(meta, /images: \[\{ url: image, alt: "Bodega Café seal" \}\]/);
+assert.doesNotMatch(meta, /og\.png|Fina Calle OS/);
+console.log("Bodega menus: matching shell, five Boulevard signatures, exact location-specific Dash URLs, and Bodega social metadata.");
