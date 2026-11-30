@@ -41,3 +41,11 @@ Rules:
 - Output: New or refreshed winter schedules/prices and customer-answer guardrails; current enrollment capacity UNKNOWN. No customer sends, paid activity or production changes.
 - Handoff: Voice Gateway maintainer / Anthony review official winter schedule facts, implement holiday guardrail and correct Youth Soccer end date, kids class pricing after owner approval. TTL 24h registration/holiday, 7d dates/fees.
 - Approval needed: Yes before production knowledge edits.
+
+## 2026-11-30 08:40 ET — VBFH Knowledge Agent
+- Input: Nov 23 verified shared state, Worker Contract, SOP_HANDOFF and SOP_ESCALATION_SLA; official VBFH pages. Dedicated knowledge SOP not located at attempted paths.
+- Evidence: Adult flag football now Jan 8–Feb 26, 2027, $122.50/player, cutoff Dec 20 or full (https://beachfieldhouse.com/activity/adult-flag-football/). Additional winter kids schedules: Lil Blitzers and Lil Ballers Dec 4–Feb 26; Lil Laxers and Lil Sweepers Dec 5–Feb 28; Lil Flyers Dec 8–Feb 28; $20/class each (official individual pages in state). Adult basketball and flag football both say 18+ versus over 18 (official program pages). No proof wording newly changed. DaySmart direct registration page returned no usable capacity.
+- Action: Rechecked six adult/youth league winter baselines plus youth flag football, nine kids class pages, homepage, hours, staff/contact, parties, rentals, drop-ins and camp pages. Existing winter league/class prices and dates reconfirmed. Existing discrepancies deduplicated. Thanksgiving date-specific alert retired (production status not confirmed). Christmas Day closure remains listed; no date-specific alert yet.
+- Output: Three YELLOW findings recorded in state; no production update, external message or spend.
+- Handoff: Voice Gateway maintainer / owner to approve winter flag and class entries, confirm age-18 eligibility, keep capacity UNKNOWN. TTL 24h enrollment/eligibility, 7d schedules/fees.
+- Approval needed: Yes before production knowledge edits.
