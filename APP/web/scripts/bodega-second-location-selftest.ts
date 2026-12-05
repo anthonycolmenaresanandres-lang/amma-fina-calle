@@ -5,6 +5,7 @@ const root = "src/app/(internal)/demo/bodega";
 const boulevardPath = "src/app/m/bodega-location-2";
 const read = (file: string) => readFileSync(file, "utf8");
 const holland = read(`${root}/bodega-menu-view.tsx`);
+const seasonal = read(`${root}/holiday-lattes.tsx`);
 const nav = read(`${root}/bodega-menu-nav.tsx`);
 const dash = read(`${root}/bodega-dash-link.tsx`);
 const dashStyle = read(`${root}/bodega-dash-link.module.css`);
@@ -16,6 +17,17 @@ assert.match(holland, /<BodegaMenuItems menu=\{menu\}/);
 assert.equal((holland.match(/<BodegaDashLink location="holland"/g) ?? []).length, 1);
 assert.doesNotMatch(holland + nav, /BodegaVibraLink|fall-rush-title|bodega-sessions-review/);
 assert.ok(existsSync(`${root}/bodega-vibra-link.tsx`));
+assert.match(holland, /preserveControlledSeasonal = menu.state.mode === "live"/);
+assert.match(holland, /<HolidayLattes id=\{preserveControlledSeasonal \? "holiday-lattes" : "fall-sessions"\}/);
+assert.match(holland, /preserveControlledSeasonal \? <FallSessions drinks=\{menu.seasonal\} \/> : null/);
+assert.match(nav, /id: holidayId, label: "Holiday"/);
+assert.match(boulevard, /<HolidayLattes \/><VenueMenuSection/);
+assert.match(boulevard, /href="#holiday-lattes">Holiday</);
+assert.deepEqual([...seasonal.matchAll(/\bname: "([^"]+)"/g)].map((match) => match[1]), [
+  "Santa’s Cookie", "White Xmas", "Coquito", "Polar Express", "Gingerbread Chai",
+]);
+assert.match(seasonal, /\{ name: "Gingerbread Chai" \}/);
+assert.doesNotMatch(seasonal, /\bpriceLabel\b|\bpublicControl\b|art=|\$\d/);
 assert.match(dash, /holland: "https:\/\/bodegacafe757\.com\/site\?location=holland"/);
 assert.match(dash, /boulevard: "https:\/\/bodegacafe757\.com\/site\?location=boulevard"/);
 assert.equal((dash.match(/<a /g) ?? []).length, 1);

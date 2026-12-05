@@ -1,3 +1,4 @@
+import { HolidayLattes } from "@/app/(internal)/demo/bodega/holiday-lattes";
 import { BodegaDashLink } from "@/app/(internal)/demo/bodega/bodega-dash-link";
 import { BodegaSignalLogo } from "@/app/(internal)/demo/bodega/bodega-signal-logo";
 import { FinaCalleSignature } from "@/app/(internal)/demo/bodega/fina-calle-signature";
@@ -23,11 +24,11 @@ export function SecondLocationMenu() {
       brandName="Bodega Café"
       brand={<BodegaSignalLogo />}
       previewLabel="Location 02"
-      skipHref="#signature-cafecito"
-      skipLabel="Skip to signature cafecitos"
-      nav={<nav className={styles.sectionNav} aria-label="Menu categories"><a href="#signature-cafecito">Signature cafecito</a></nav>}
+      skipHref="#holiday-lattes"
+      skipLabel="Skip to drinks"
+      nav={<nav className={styles.sectionNav} aria-label="Menu categories"><a href="#holiday-lattes">Holiday</a><a href="#signature-cafecito">Signature cafecito</a></nav>}
       featured={<><p className={styles.sectionNote}>Virginia Beach Boulevard</p><BodegaDashLink location="boulevard" /></>}
-      menu={<VenueMenuSection id="signature-cafecito" title="Signature cafecito" note="The house favorites" art={signatureArtPath} items={[...signatureItems]} />}
+      menu={<><HolidayLattes /><VenueMenuSection id="signature-cafecito" title="Signature cafecito" note="The house favorites" art={signatureArtPath} items={[...signatureItems]} /></>}
       game={null}
       visit={null}
       engagement={null}
