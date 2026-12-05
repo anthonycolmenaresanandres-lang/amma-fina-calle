@@ -1,7 +1,6 @@
 import { VenueMenuNav, type VenueMenuNavSection } from "@/venue-menu/VenueMenuNav";
 
 const sections: VenueMenuNavSection[] = [
-  { id: "fall-sessions", label: "Fall" },
   { id: "bodega-classics", label: "Classics" },
   { id: "signature-cafecito", label: "Cafecito" },
   { id: "matcha", label: "Matcha" },
@@ -11,6 +10,6 @@ const sections: VenueMenuNavSection[] = [
   { id: "hours", label: "Visit" },
 ];
 
-export function BodegaMenuNav() {
-  return <VenueMenuNav sections={sections} floatingAction={null} />;
+export function BodegaMenuNav({ holidayId }: { holidayId: "holiday-lattes" | "fall-sessions" }) {
+  return <VenueMenuNav sections={[{ id: holidayId, label: "Holiday" }, ...sections]} floatingAction={null} />;
 }

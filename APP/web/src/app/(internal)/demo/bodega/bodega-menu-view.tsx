@@ -6,6 +6,7 @@ import { publishedBusinessDetails } from "./menu-draft";
 import { BodegaSignalLogo } from "./bodega-signal-logo";
 import { FinaCalleSignature } from "./fina-calle-signature";
 import { FallSessions } from "./fall-sessions";
+import { HolidayLattes } from "./holiday-lattes";
 import { VenueMenuLayout } from "@/venue-menu/VenueMenuLayout";
 import { BodegaMenuItems } from "./bodega-menu-items";
 import type { BodegaMenuProjection } from "@/lib/bodega-controls/overlay";
@@ -15,12 +16,16 @@ import styles from "@/venue-menu/venue-menu.module.css";
 const shortDays: Record<string, string> = { "Monday - Friday": "Mon–Fri", Saturday: "Sat", Sunday: "Sun" };
 
 export function BodegaMenuView({ menu, localFixture = false, deploymentCommit }: { menu: BodegaMenuProjection; localFixture?: boolean; deploymentCommit?: string }) {
+  // The live owner-control certificate requires all 50 reviewed items to be
+  // visible. Keep its five legacy seasonal rows only while that live overlay
+  // is active; replacement requires a separate, reviewed catalog migration.
+  const preserveControlledSeasonal = menu.state.mode === "live";
   return (
     <VenueMenuLayout
       brandName="Bodega Cafe"
       brand={<><HalloweenSkin brand="bodega" /><BodegaSignalLogo /></>}
-      nav={<BodegaMenuNav />}
-      featured={<><BodegaDashLink location="holland" />{localFixture ? <p className={styles.sectionNote} role="status">Local test only · Availability and order below are fixtures. No live changes.</p> : null}<FallSessions drinks={menu.seasonal} />{menu.state.mode === "fallback" ? <p className={styles.sectionNote} role="status">Live availability could not be confirmed. Ask the café team about current availability.</p> : null}</>}
+      nav={<BodegaMenuNav holidayId={preserveControlledSeasonal ? "holiday-lattes" : "fall-sessions"} />}
+      featured={<><BodegaDashLink location="holland" />{localFixture ? <p className={styles.sectionNote} role="status">Local test only · Availability and order below are fixtures. No live changes.</p> : null}<HolidayLattes id={preserveControlledSeasonal ? "holiday-lattes" : "fall-sessions"} />{preserveControlledSeasonal ? <FallSessions drinks={menu.seasonal} /> : null}{menu.state.mode === "fallback" ? <p className={styles.sectionNote} role="status">Live availability could not be confirmed. Ask the café team about current availability.</p> : null}</>}
       readback={menu.state.mode === "off" ? undefined : { source: "bodega-controls-v1", mode: menu.state.mode, manifest: BODEGA_MANIFEST.hash, version: menu.state.snapshot?.snapshot_version, deploymentCommit }}
       skipHref="#bodega-classics"
       skipLabel="Skip to menu prices"
