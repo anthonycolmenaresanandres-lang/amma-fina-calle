@@ -102,8 +102,56 @@ let _byId: Map<string, Tenant> | null = null;
 function registry(): Tenant[] { return (_tenants ??= loadTenants()); }
 function byId(): Map<string, Tenant> { return (_byId ??= new Map(registry().map((t) => [t.id, t]))); }
 
-export function allTenants(): Tenant[] { return registry(); }
-export function getTenantById(id?: string): Tenant | undefined { return id ? byId().get(id) : undefined; }
+const TAGLISH_TRIAL_NUMBER = "17573001118";
+const TAGLISH_TRIAL_ID = "anthony-taglish-trial";
+const ORIGINAL_TRIAL_HOST = "el-mariachi-demo";
+const TRIAL_MS = 60 * 60 * 1000;
+
+function temporaryTrialHost(now = Date.now()): Tenant | undefined {
+  // Absolute UTC cutoff, so restarts cannot extend the demo. With no setting,
+  // invalid dates or dates outside the one-hour window, leave the line alone.
+  const value = process.env.ANTHONY_TAGLISH_TRIAL_END_UTC ?? "";
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)) return;
+  const end = Date.parse(value);
+  if (!Number.isFinite(end) || new Date(end).toISOString() !== value ||
+      now < end - TRIAL_MS || now >= end) return;
+  const original = registry().find(t => t.voicePhoneNumbers?.includes(TAGLISH_TRIAL_NUMBER));
+  if (original?.id !== ORIGINAL_TRIAL_HOST) return;
+  return {
+    id: TAGLISH_TRIAL_ID,
+    phoneNumbers: [],
+    voicePhoneNumbers: [TAGLISH_TRIAL_NUMBER],
+    connector: "proposeconfirm",
+    tools: [],
+    privacy: { retainCallerId: false, missedCallFollowup: false },
+    notify: { staffWebhookUrl: "" },
+    voice: "marin",
+    language: "Filipino (Taglish)",
+    soundGate: original.soundGate,
+    business: {
+      ...original.business, name: "Fina Calle Taglish trial", kind: "Playful AI voice demo",
+      hours: "No live business information", services: [],
+    },
+    disclosure: "Mabuhay! AI demo ito, and this call may be recorded. Anthony is the best! May kontra? Sige, prove me wrong. Nasa Team Anthony ako!",
+    instructions: [
+      "You are a cheerful AI host on Fina Calle’s joke trial line. Speak natural conversational Filipino/English Taglish. Match the caller’s English or Filipino if requested. Keep replies to one or two short sentences.",
+      "Defend Anthony with playful, clearly fictional arguments. Invite a friendly counterargument, never threaten, insult, stereotype, flirt, shame, or pry. If they disagree, try: ‘Objection, Your Honor! Pahingi ng ebidensya. Team Anthony pa rin ako!’ If they make a good point, laugh lightly and give them a point while staying Team Anthony.",
+      "Answer only from your knowledge. If asked about private facts, hours, prices, bookings, or anything unknown, say you don't know and suggest contacting the relevant person or business directly. Do not guess, collect details, take messages, make claims about Anthony, or promise follow-up. Stop the joke if the caller asks and close politely.",
+    ].join("\n"),
+    knowledge: "The only premise is a joke: the host is on Team Anthony. You have no factual personal information about him and do not represent a restaurant.",
+  };
+}
+
+export function allTenants(): Tenant[] {
+  const trial = temporaryTrialHost();
+  if (!trial) return registry();
+  return [...registry().map(t => t.id === ORIGINAL_TRIAL_HOST ?
+    { ...t, voicePhoneNumbers: t.voicePhoneNumbers?.filter(n => n !== TAGLISH_TRIAL_NUMBER) } : t), trial];
+}
+export function getTenantById(id?: string): Tenant | undefined {
+  if (id === TAGLISH_TRIAL_ID) return temporaryTrialHost() ?? byId().get(ORIGINAL_TRIAL_HOST);
+  return id ? byId().get(id) : undefined;
+}
 
 /** Resolve the tenant for a dialled number; falls back to a catch-all (or the first). */
 export function getTenantByNumber(to?: string): Tenant {
@@ -118,6 +166,10 @@ export function getTenantByNumber(to?: string): Tenant {
 /** Voice overrides leave shared/SMS routing and unassigned persona fallback unchanged. */
 export function getTenantByVoiceNumber(to?: string): Tenant {
   const digits = normalizePhone(to ?? "");
+  if (digits === TAGLISH_TRIAL_NUMBER) {
+    const trial = temporaryTrialHost();
+    if (trial) return trial;
+  }
   const override = digits ? registry().find((t) => t.voicePhoneNumbers?.includes(digits)) : undefined;
   return override ?? getTenantByNumber(to);
 }
