@@ -39,7 +39,7 @@ let checks = 0;
 async function check(name: string, fn: () => unknown | Promise<unknown>) { await fn(); checks++; console.log("PASS " + name); }
 let child: ReturnType<typeof spawn> | undefined;
 try {
-  await check("one-hour Taglish cutoff, routing isolation, greeting and privacy", () => {
+  await check("one-hour Tagalog trial cutoff, routing isolation, greeting and privacy", () => {
     const trial = "+1 (757) 300-1118";
     const field = "+1 (757) 666-0078";
     const hidden = "anthony-taglish-trial";
@@ -72,7 +72,10 @@ try {
           assert.deepEqual(selected.privacy,{ retainCallerId:false,missedCallFollowup:false });
           assert.equal(selected.notify?.staffWebhookUrl,"");
           assert.equal(selected.menuCatalog,undefined);
-          assert.match(selected.disclosure,/AI demo.*Anthony is the best.*prove me wrong/);
+          assert.equal(selected.language,"Tagalog");
+          assert.match(selected.disclosure,/personal na katuwang ni Anthony.*Si Anthony ang pinakamagaling.*patunayan mong mali ako/);
+          assert.doesNotMatch(selected.disclosure,/Fina Calle|El Mariachi|Team Anthony/);
+          assert.match(selected.instructions ?? "",/Tagalog lamang.*kahit ibang wika/);
         }
       }
     } finally {
