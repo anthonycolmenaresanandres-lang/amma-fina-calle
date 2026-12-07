@@ -49,3 +49,11 @@ Rules:
 - Output: Three YELLOW findings recorded in state; no production update, external message or spend.
 - Handoff: Voice Gateway maintainer / owner to approve winter flag and class entries, confirm age-18 eligibility, keep capacity UNKNOWN. TTL 24h enrollment/eligibility, 7d schedules/fees.
 - Approval needed: Yes before production knowledge edits.
+
+## 2026-12-07 — VBFH Knowledge Agent
+- Input: Nov 30 shared STATE.json and RUN_LOG.md, WORKER_CONTRACT, SOP_HANDOFF, SOP_ESCALATION_SLA and SOP_RUN_QUALITY; no dedicated knowledge SOP in workforce directory.
+- Evidence: Adult indoor volleyball page season info says no maximum roster while game info caps it at 14 (https://beachfieldhouse.com/activity/adult-volleyball/); prior indexed version also contained conflict, so newly detected not newly changed. Spring Break Camp official page now verified in baseline: March 29–April 2, 2027; registration opens January 12 (year not printed next to opening date); half day $35/day or $175/week, full day $60/day or $300/week (https://beachfieldhouse.com/activity/spring-break-camp/). Official 2025 indoor volleyball rules corroborate the lower age limit in the season section but do not establish resolution of the previously reported age conflict. https://beachfieldhouse.com/wp-content/uploads/2025/01/VBFH-Indoor-Adult-Volleyball-2025-2.pdf.
+- Action: Rechecked seven previously verified winter league schedules and fees, nine kids classes, other adult leagues, youth flag football, facility hours and holiday closures, contacts, parties, rentals, drop-ins, and camp pages. DaySmart link returned no usable live capacity. Previous conflicts deduplicated; no verified schedule/fee change in existing winter entries. Christmas Day closure remains published; recheck near date. Updated internal state branch with two findings; no production change.
+- Output: YELLOW: newly detected roster-cap contradiction and newly captured spring camp 2027 facts (not proven website changes). Live enrollment UNKNOWN. No external sends or spend.
+- Handoff: Voice Gateway maintainer / Anthony to confirm roster limit with volleyball coordinator and prepare camp entry for approval before January registration; TTL 7d dates/fees, 24h registration status, confirm roster before advising teams.
+- Approval needed: Yes before production knowledge changes.
