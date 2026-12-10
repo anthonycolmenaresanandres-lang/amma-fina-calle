@@ -29,7 +29,7 @@ for (const key of Object.keys(process.env)) {
   if (/^(OPENAI_|TWILIO_|CALCOM_|SQUARE_|WEBHOOK_|STAFF_|STORE_|DEFAULT_TENANT_)/.test(key)) delete process.env[key];
 }
 Object.assign(process.env, { DOTENV_CONFIG_PATH: path.join(temp, "no-env"), TENANTS_FILE: fixture, STORE_SNAPSHOT: snapshot, PUBLIC_HOST: "voice.test", TWILIO_VALIDATE_WEBHOOKS: "false", LINE_PAUSED: "false", PER_CALLER_MAX_PER_HOUR: "2" });
-const { getTenantById, getTenantByNumber, getTenantByVoiceNumber } = await import("./tenant");
+const { allTenants, getTenantById, getTenantByNumber, getTenantByVoiceNumber } = await import("./tenant");
 const { store, createStore } = await import("./store");
 const { finalizeCall } = await import("./orchestrator");
 const { connectStreamTwiML } = await import("./twilio");
@@ -39,6 +39,50 @@ let checks = 0;
 async function check(name: string, fn: () => unknown | Promise<unknown>) { await fn(); checks++; console.log("PASS " + name); }
 let child: ReturnType<typeof spawn> | undefined;
 try {
+  await check("one-hour Tagalog trial cutoff, routing isolation, greeting and privacy", () => {
+    const trial = "+1 (757) 300-1118";
+    const field = "+1 (757) 666-0078";
+    const hidden = "anthony-taglish-trial";
+    const k = "ANTHONY_TAGLISH_TRIAL_END_UTC";
+    const end = Date.parse("2026-12-06T20:00:00.000Z");
+    const original = Date.now;
+    const priorTrialEnd = process.env[k];
+    try {
+      const cases: [string|undefined, number, string][] = [
+        [undefined, end-1, "el-mariachi-demo"],
+        ["not-a-date", end-1, "el-mariachi-demo"],
+        ["2026-11-31T00:00:00.000Z", end-1, "el-mariachi-demo"],
+        [new Date(end).toISOString(), end-3_600_001, "el-mariachi-demo"],
+        [new Date(end).toISOString(), end-3_600_000, hidden],
+        [new Date(end).toISOString(), end-1, hidden],
+        [new Date(end).toISOString(), end, "el-mariachi-demo"],
+        [new Date(end).toISOString(), end+30_000, "el-mariachi-demo"],
+      ];
+      for (const [setting, now, expected] of cases) {
+        if (setting === undefined) delete process.env[k]; else process.env[k] = setting;
+        Date.now = () => now;
+        const selected = getTenantByVoiceNumber(trial);
+        assert.equal(selected.id,expected);
+        assert.equal(getTenantById(hidden)?.id,expected);
+        assert.equal(getTenantByNumber(trial).id,"fina-calle");
+        assert.equal(getTenantByVoiceNumber(field).id,"vbfh-info");
+        assert.deepEqual(allTenants().filter(t=>t.voicePhoneNumbers?.includes("17573001118")).map(t=>t.id),[expected]);
+        if (expected === hidden) {
+          assert.deepEqual(selected.tools,[]);
+          assert.deepEqual(selected.privacy,{ retainCallerId:false,missedCallFollowup:false });
+          assert.equal(selected.notify?.staffWebhookUrl,"");
+          assert.equal(selected.menuCatalog,undefined);
+          assert.equal(selected.language,"Tagalog");
+          assert.match(selected.disclosure,/personal na katuwang ni Anthony.*Si Anthony ang pinakamagaling.*patunayan mong mali ako/);
+          assert.doesNotMatch(selected.disclosure,/Fina Calle|El Mariachi|Team Anthony/);
+          assert.match(selected.instructions ?? "",/Tagalog lamang.*kahit ibang wika/);
+        }
+      }
+    } finally {
+      Date.now = original;
+      if (priorTrialEnd === undefined) delete process.env[k]; else process.env[k] = priorTrialEnd;
+    }
+  });
   await check("privacy false flags survive merge; unspecified fields retain compatible defaults", () => {
     assert.deepEqual(demo.privacy, { retainCallerId: false, missedCallFollowup: false });
     assert.deepEqual(vbfh.privacy, { retainCallerId: true, missedCallFollowup: true });
