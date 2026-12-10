@@ -31,16 +31,41 @@ assert.equal((boulevard.match(/<BodegaDashLink location="boulevard"/g) ?? []).le
 assert.match(boulevard, /<VenueMenuLayout/);
 assert.match(boulevard, /<VenueMenuSection id="signature-cafecito"/);
 assert.match(boulevard, /<BodegaSignalLogo/);
-assert.deepEqual([...boulevard.matchAll(/\bname: "([^"]+)"/g)].map((match) => match[1]), [
-  "Bodega Cat", "Spanish Latte", "Coco Loco", "La Isla", "Canela Love",
-]);
-assert.match(boulevard, /items=\{\[\.\.\.signatureItems\]\}/);
+// Check each location-specific section independently so new categories do not
+// get counted as signatures and identically named drinks stay in their own lists.
+const expectedSections = [
+  ["signature-cafecito", "signatureItems", ["Bodega Cat", "Spanish Latte", "Coco Loco", "La Isla", "Canela Love"]],
+  ["matcha", "matchaItems", ["Matcha Latte", "Coquito", "Banana Bread", "Guayaba y Queso", "Ube Coconut"]],
+  ["winter-drinks", "winterItems", ["Santa’s Cookie", "White Xmas", "Coquito", "Polar Express", "Gingerbread Chai"]],
+  ["bodega-bites", "bitesItems", ["Avocado Toast", "Chicken Caesar Wrap", "Bagel Selections", "Bread Selections"]],
+  ["breakfast-sandwiches", "breakfastItems", ["Ham & Swiss", "Turkey & Cheddar", "Chicken & Colby", "Bacon, Egg & Cheese", "Sausage, Egg & Cheese"]],
+  ["signature-sandwiches", "sandwichItems", ["Turkey Club", "Tuna Salad", "Egg Salad", "Chicken Pesto & Mozzarella"]],
+  ["mini-pancakes", "pancakeItems", ["Nutella & Strawberry", "Syrup & Powdered Sugar", "Oreo & Chocolate Sauce"]],
+] as const;
+for (const [id, variable, expectedNames] of expectedSections) {
+  const list = boulevard.match(new RegExp(
+    String.raw`^([\t ]*)(?:export )?const ${variable}(?:\s*:\s*VenueMenuItem\[\])?\s*=\s*\[([\s\S]*?)^\1\]\s*(?:as const)?;`,
+    "m",
+  ));
+  assert.ok(list, `Missing Boulevard item list: ${variable}`);
+  assert.deepEqual(
+    [...list[2].matchAll(/\bname: "([^"]+)"/g)].map((match) => match[1]),
+    expectedNames,
+    `Unexpected items in Boulevard section: ${id}`,
+  );
+  const itemProp = variable === "signatureItems" ? "{[...signatureItems]}" : `{${variable}}`;
+  const sectionTags = (boulevard.match(/<VenueMenuSection\b[^>]*\/>/g) ?? [])
+    .filter((tag) => tag.includes(`id="${id}"`));
+  assert.equal(sectionTags.length, 1, `Expected one Boulevard section: ${id}`);
+  assert.ok(sectionTags[0].includes(`items=${itemProp}`), `Wrong item list for ${id}`);
+}
 assert.doesNotMatch(boulevard, /BodegaMenuItems|BodegaMenuNav|FallSessions|Holland|publishedBusinessDetails|BodegaGuestNoteForm|priceLabel|\$\d|<form/);
 for (const asset of ["review/bodega-round-seal-review.webp", "menu/premium/cafecito.webp"]) {
   assert.ok(existsSync(`public/assets/bodega/${asset}`), `Missing Bodega asset: ${asset}`);
 }
 assert.match(meta, /siteName: "Bodega Café"/);
+assert.match(meta, /const url = "https:\/\/bodegacafe757\.com\/m\/bodega-location-2";/);
 assert.match(meta, /canonical: url/);
 assert.match(meta, /images: \[\{ url: image, alt: "Bodega Café seal" \}\]/);
 assert.doesNotMatch(meta, /og\.png|Fina Calle OS/);
-console.log("Bodega menus: matching shell, five Boulevard signatures, exact location-specific Dash URLs, and Bodega social metadata.");
+console.log("Bodega menus: matching shell, seven Boulevard menu sections, exact location-specific Dash URLs, and Bodega social metadata.");
