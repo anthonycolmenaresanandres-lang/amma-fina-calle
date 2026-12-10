@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SecondLocationMenu, sealPath } from "./second-location-menu";
 
 const title = "Bodega Café | Virginia Beach Boulevard Menu";
-const description = "The five signature cafecitos at Bodega Café on Virginia Beach Boulevard.";
+const description = "Signature lattes, matcha, winter drinks and Bodega Bites at Bodega Café on Virginia Beach Boulevard.";
 const url = "https://bodegacafe757.com/m/bodega-location-2";
 const image = new URL(sealPath, url).href;
 
