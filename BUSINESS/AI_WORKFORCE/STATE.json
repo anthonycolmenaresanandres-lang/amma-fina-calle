@@ -1,7 +1,7 @@
 {
   "version": 2,
   "branch": "ops/ai-workforce-state",
-  "last_updated_at": "2026-12-07",
+  "last_updated_at": "2026-12-14",
   "rules": {
     "unknown_is_not_zero": true,
     "no_external_send_without_owner_approval": true,
@@ -256,8 +256,8 @@
     },
     "vbfh_knowledge_agent": {
       "status": "yellow",
-      "last_run_at": "2026-12-07",
-      "note": "Reconfirmed seven winter league schedules/fees and nine winter kids classes; newly detected adult indoor volleyball roster cap contradiction; spring break 2027 dates/fees newly captured, availability unknown. Prior unchanged issues deduplicated. Production untouched."
+      "last_run_at": "2026-12-14",
+      "note": "Seven winter league schedules/fees and nine kids class schedules/fees reconfirmed. School's Out base fee $60 vs older $55; date years and PM fee unresolved. Lil Kickers cleat prohibition now unambiguous on page. Dec 20 six-league cutoff and holiday closures flagged as date-aware guardrails. DaySmart capacity unknown; existing conflicts not duplicated. Production untouched."
     }
   },
   "work_items": [
@@ -511,6 +511,70 @@
       "next_action": "Prepare seasonal knowledge entry for approval; do not guarantee availability or infer extended-care pricing per session.",
       "freshness_ttl": "7 days for prices/dates, 24 hours for enrollment near opening",
       "confidence": "high for published facts"
+    },
+    {
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "verified_at": "2026-12-14",
+      "id": "vbfh-school-out-camp-fee-2026-12-14",
+      "fact": "School's Out Day Camp published base fee and date refresh",
+      "old_value": "Older official indexed copy lists $55/child/day; October alert noted undated dates and 2024–25 calendar reference.",
+      "new_value": "Current official page lists $60/child/day, new January 18, January 25–26, February 15 and April 9 dates without years; December 22, 23, 26, 29, 30 still listed without year. Intro still references 2024–25 and PM care still conflicts $10 vs $15. Live capacity and actual date years UNKNOWN.",
+      "source": "https://beachfieldhouse.com/activity/single-day-camp/",
+      "next_action": "Voice maintainer prepare $60 published base fee correction for approval; confirm date years and PM fee with staff before quoting; do not promise availability.",
+      "freshness_ttl": "7 days fee; 24 hours dates and availability",
+      "confidence": "high for published fee and conflict; dates/availability unverified"
+    },
+    {
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "verified_at": "2026-12-14",
+      "id": "vbfh-lil-kickers-cleats-refresh-2026-12-14",
+      "fact": "Lil Kickers footwear guidance",
+      "old_value": "October 12 review reported contradictory permission/prohibition.",
+      "new_value": "Current official page explicitly prohibits cleats and specifies indoor soccer shoes or sneakers; no opposing cleat wording found in current page. Age conflict remains open.",
+      "source": "https://beachfieldhouse.com/activity/lil-kickers/",
+      "next_action": "Prepare refreshed footwear entry for approval; use program-specific rule rather than Skills Institute guidance.",
+      "freshness_ttl": "7 days",
+      "confidence": "high for published wording; change date unknown"
+    },
+    {
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "verified_at": "2026-12-14",
+      "id": "vbfh-winter-cutoff-2026-12-20",
+      "fact": "Six winter league registration deadlines before next weekly review",
+      "old_value": "Dec 20, 2026 or when full; deadline upcoming.",
+      "new_value": "Same published deadline Dec 20, 2026, now six days away and before next review. Actual enrollment capacity UNKNOWN. Homepage still advertises Holiday registration.",
+      "sources": [
+        "https://beachfieldhouse.com/activity/adult-basketball/",
+        "https://beachfieldhouse.com/activity/adult-soccer/",
+        "https://beachfieldhouse.com/activity/adult-volleyball/",
+        "https://beachfieldhouse.com/activity/adult-flag-football/",
+        "https://beachfieldhouse.com/activity/youth-basketball/",
+        "https://beachfieldhouse.com/activity/youth-volleyball/",
+        "https://beachfieldhouse.com/"
+      ],
+      "next_action": "Voice maintainer ensure date-aware guidance by Dec 20; after published cutoff do not promise regular enrollment; direct to provider or staff for late options. Approval before production edits.",
+      "freshness_ttl": "24 hours; recheck before promising enrollment",
+      "confidence": "high for cutoff, unknown live capacity"
+    },
+    {
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "verified_at": "2026-12-14",
+      "id": "vbfh-christmas-closure-2026-12-25",
+      "fact": "Christmas and New Year's Day holiday closures",
+      "old_value": "Regular weekday facility hours 1pm–11pm; recurring closure list previously verified, no date-specific Christmas alert.",
+      "new_value": "Official location page lists Christmas Day and New Year's Day closed; applies Dec 25, 2026 and Jan 1, 2027. Christmas Eve and New Year's Eve special hours not established by this page.",
+      "source": "https://beachfieldhouse.com/location/",
+      "next_action": "Prepare date-specific closure guardrail before Dec 25; do not assume Eve hours; reconfirm near date. Approval before production edit.",
+      "freshness_ttl": "24 hours near holiday",
+      "confidence": "high for published holiday closures"
     }
   ],
   "decision_debt": [],
