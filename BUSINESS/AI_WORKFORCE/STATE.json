@@ -1,7 +1,7 @@
 {
   "version": 2,
   "branch": "ops/ai-workforce-state",
-  "last_updated_at": "2026-12-14",
+  "last_updated_at": "2026-12-21",
   "rules": {
     "unknown_is_not_zero": true,
     "no_external_send_without_owner_approval": true,
@@ -256,8 +256,8 @@
     },
     "vbfh_knowledge_agent": {
       "status": "yellow",
-      "last_run_at": "2026-12-14",
-      "note": "Seven winter league schedules/fees and nine kids class schedules/fees reconfirmed. School's Out base fee $60 vs older $55; date years and PM fee unresolved. Lil Kickers cleat prohibition now unambiguous on page. Dec 20 six-league cutoff and holiday closures flagged as date-aware guardrails. DaySmart capacity unknown; existing conflicts not duplicated. Production untouched."
+      "last_run_at": "2026-12-21",
+      "note": "Six league deadlines passed; adult late team waitlist policy verified, youth late enrollment/capacity unknown. Youth soccer eligibility wording revised; summer camp 2027 facts and flag opening conflict newly recorded; Lil Blitzers age and Flyers email conflicts newly detected. Seven league/nine class dates and fees reconfirmed, other categories reviewed; holiday closures and imminent undated camp guardrails rechecked. No production changes."
     }
   },
   "work_items": [
@@ -371,11 +371,13 @@
       "status": "OPEN",
       "severity": "YELLOW",
       "fact": "Youth Soccer birth-year eligibility",
-      "old_value": "Previously verified winter Dec 4, 2026–Mar 7, 2027, $96, registration cut off Nov 8; age/birth-year discrepancy not recorded",
-      "new_value": "Official youth soccer overview says ages 4–18 (born 2007–2020), while the Recreation division explicitly lists a 2020/2021 birth-year bracket; 2021 child eligibility is inconsistent across the same page.",
-      "verified_at": "2026-11-16",
+      "old_value": "Summary ages 4–18, born 2007–2020, conflicted with recreation 2020/2021 bracket.",
+      "new_value": "Current season summary says ages 4–18, born after 8/1/2008, with ambiguous wording that players must be 18 during season. Recreation still lists 2020/2021; advanced/intermediate/premier still list 2007–2009 and HS-enrolled 2007 players. Former explicit 2021 exclusion removed; upper-age eligibility conflict remains.",
+      "verified_at": "2026-12-21",
       "source": "https://beachfieldhouse.com/activity/youth-soccer/",
-      "next_action": "Voice Gateway should not reject 2021-born players based on overview; defer specific eligibility to VBFH or verified official registration rules. Approval needed before updating production."
+      "next_action": "Do not use old 2007–2020 range or assert eligibility for 2007/2008 players; mention published 2020/2021 recreation bracket without guaranteeing enrollment; confirm exact cutoff with youth soccer staff before production approval.",
+      "freshness_ttl": "7 days; confirm eligibility before advising",
+      "confidence": "high for published wording, actual eligibility unresolved"
     },
     {
       "id": "vbfh-youth-soccer-winter-end-date-revised-2026-11-23",
@@ -516,13 +518,13 @@
       "owner": "VBFH Knowledge Agent",
       "status": "OPEN",
       "severity": "YELLOW",
-      "verified_at": "2026-12-14",
+      "verified_at": "2026-12-21",
       "id": "vbfh-school-out-camp-fee-2026-12-14",
       "fact": "School's Out Day Camp published base fee and date refresh",
       "old_value": "Older official indexed copy lists $55/child/day; October alert noted undated dates and 2024–25 calendar reference.",
       "new_value": "Current official page lists $60/child/day, new January 18, January 25–26, February 15 and April 9 dates without years; December 22, 23, 26, 29, 30 still listed without year. Intro still references 2024–25 and PM care still conflicts $10 vs $15. Live capacity and actual date years UNKNOWN.",
       "source": "https://beachfieldhouse.com/activity/single-day-camp/",
-      "next_action": "Voice maintainer prepare $60 published base fee correction for approval; confirm date years and PM fee with staff before quoting; do not promise availability.",
+      "next_action": "Dec 22/23 are imminent if listed dates are for 2026; page still lacks years and retains 2024–25 reference and conflicting PM care $10/$15. Verify actual dates and availability with staff before advising; $60 base fee remains published.",
       "freshness_ttl": "7 days fee; 24 hours dates and availability",
       "confidence": "high for published fee and conflict; dates/availability unverified"
     },
@@ -544,11 +546,11 @@
       "owner": "VBFH Knowledge Agent",
       "status": "OPEN",
       "severity": "YELLOW",
-      "verified_at": "2026-12-14",
+      "verified_at": "2026-12-21",
       "id": "vbfh-winter-cutoff-2026-12-20",
       "fact": "Six winter league registration deadlines before next weekly review",
-      "old_value": "Dec 20, 2026 or when full; deadline upcoming.",
-      "new_value": "Same published deadline Dec 20, 2026, now six days away and before next review. Actual enrollment capacity UNKNOWN. Homepage still advertises Holiday registration.",
+      "old_value": "Dec 20, 2026 or earlier if full; upcoming at Dec 14 review.",
+      "new_value": "All six official winter pages still show Dec 20, now passed as of Dec 21. Adult basketball, soccer, volleyball and flag football explicitly describe late team registration as waitlist; youth basketball/volleyball late process and live capacity UNKNOWN. Homepage still advertises Holiday season.",
       "sources": [
         "https://beachfieldhouse.com/activity/adult-basketball/",
         "https://beachfieldhouse.com/activity/adult-soccer/",
@@ -558,7 +560,7 @@
         "https://beachfieldhouse.com/activity/youth-volleyball/",
         "https://beachfieldhouse.com/"
       ],
-      "next_action": "Voice maintainer ensure date-aware guidance by Dec 20; after published cutoff do not promise regular enrollment; direct to provider or staff for late options. Approval before production edits.",
+      "next_action": "Voice Gateway maintainer: remove open-registration claim now; describe adult late team waitlist policy only; refer youth callers and individual placement questions to staff. Approval before production changes.",
       "freshness_ttl": "24 hours; recheck before promising enrollment",
       "confidence": "high for cutoff, unknown live capacity"
     },
@@ -566,15 +568,72 @@
       "owner": "VBFH Knowledge Agent",
       "status": "OPEN",
       "severity": "YELLOW",
-      "verified_at": "2026-12-14",
+      "verified_at": "2026-12-21",
       "id": "vbfh-christmas-closure-2026-12-25",
       "fact": "Christmas and New Year's Day holiday closures",
       "old_value": "Regular weekday facility hours 1pm–11pm; recurring closure list previously verified, no date-specific Christmas alert.",
       "new_value": "Official location page lists Christmas Day and New Year's Day closed; applies Dec 25, 2026 and Jan 1, 2027. Christmas Eve and New Year's Eve special hours not established by this page.",
       "source": "https://beachfieldhouse.com/location/",
-      "next_action": "Prepare date-specific closure guardrail before Dec 25; do not assume Eve hours; reconfirm near date. Approval before production edit.",
+      "next_action": "Reconfirmed Dec 21: closed Dec 25 and Jan 1; special Eve hours unknown. Voice maintainer to check current holiday guardrail before Dec 24/25 and seek approval for any production changes.",
       "freshness_ttl": "24 hours near holiday",
       "confidence": "high for published holiday closures"
+    },
+    {
+      "id": "vbfh-summer-camps-2027-2026-12-21",
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "fact": "Summer adventure camp 2027 and sports camp registration guidance",
+      "old_value": "Not captured in Dec 14 state; prior verified value UNKNOWN.",
+      "new_value": "Adventure camp June 14–Aug 20, 2027, ages 3–12, full day $60, half day $35, AM care $10, PM care $15 per child/day; opening Jan 12 (year not printed next to opening). Sports hub says Jan 12; six linked in-house sports camps each list $300/5 days, but individual session years are not printed. Flag football camp page lists opening Jan 15 vs hub Jan 12.",
+      "sources": [
+        "https://beachfieldhouse.com/activity/summer-camp/",
+        "https://beachfieldhouse.com/youth/summer-camps/",
+        "https://beachfieldhouse.com/activity/soccer-camps/",
+        "https://beachfieldhouse.com/activity/basketball-camps/",
+        "https://beachfieldhouse.com/activity/flagfootballcamp/",
+        "https://beachfieldhouse.com/activity/softball-baseball-camps/",
+        "https://beachfieldhouse.com/activity/lacrosse-camp/",
+        "https://beachfieldhouse.com/activity/cheer-camps/"
+      ],
+      "verified_at": "2026-12-21",
+      "next_action": "Prepare adventure entry for owner approval; for sports camps confirm date years and flag football opening with program staff; never promise current capacity or registration opening year.",
+      "freshness_ttl": "7 days dates/fees; 24h registration near opening",
+      "confidence": "high for published facts/conflict; live availability unknown"
+    },
+    {
+      "id": "vbfh-lil-blitzers-age-conflict-2026-12-21",
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "fact": "Lil Blitzers eligibility at ages 5 and 13",
+      "old_value": "No age conflict recorded in Dec 14 state; previous exact wording UNKNOWN.",
+      "new_value": "Introduction says 5–12, season info 5–13, JV description 6–8, varsity intro 9–13 vs class description 9–12.",
+      "sources": [
+        "https://beachfieldhouse.com/kids-sports-classes/lil-blitzers/"
+      ],
+      "verified_at": "2026-12-21",
+      "next_action": "Avoid definitive age-5/13 placement; confirm with youth program staff; $20/class and winter dates unchanged.",
+      "freshness_ttl": "7 days; confirm eligibility before advising",
+      "confidence": "high for conflict, change date unknown"
+    },
+    {
+      "id": "vbfh-lil-flyers-email-conflict-2026-12-21",
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "fact": "Lil Flyers youth director email",
+      "old_value": "Prior exact Flyers email UNKNOWN; director email published elsewhere as jlambson@beachfieldhouse.com.",
+      "new_value": "Flyers page lists lambson@beachfieldhouse.com, official staff page and other class pages list jlambson@beachfieldhouse.com.",
+      "sources": [
+        "https://beachfieldhouse.com/activity/lil-flyers/",
+        "https://beachfieldhouse.com/field-house-staff/",
+        "https://beachfieldhouse.com/activity/lil-fielders/"
+      ],
+      "verified_at": "2026-12-21",
+      "next_action": "Use corroborated staff address jlambson@beachfieldhouse.com or published lils@beachfieldhouse.com; do not assert alternate mailbox works; approval before production edit.",
+      "freshness_ttl": "7 days",
+      "confidence": "high for discrepancy, mailbox validity unknown"
     }
   ],
   "decision_debt": [],
