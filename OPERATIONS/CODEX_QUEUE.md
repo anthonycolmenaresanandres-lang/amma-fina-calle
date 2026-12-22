@@ -1428,3 +1428,6 @@ Prepare one branch from current main. Remove Vibra controls from the Holland men
 
 ## [ ] Float Play Bodega Dash at both cafés
 Anthony requests the previous floating placement and approved checked release. Keep one existing pier poster link per menu, reserve safe-area space and retain keyboard focus visibility. No route, menu, QR, art, game or tenant changes.
+
+## [x] Mobile engineering showcase — 2026-12-22
+Anthony approved the mobile mockups for finacalleos.com. Preserve the mechanical logo dissolve, feature Ironvale, Colattao Dash and Bodega Dash, and add a local sample menu with accessible touch controls. Retire older game links from marketing pages. Preserve QR destinations, existing games on direct routes, customer tools and intake. Check phone and desktop layouts, lint and build on a review branch.
