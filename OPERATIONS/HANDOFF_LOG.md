@@ -3855,3 +3855,7 @@ OUT | Codex | Shared Bodega Dash link, real logo/menu art on Boulevard, and scop
 IN | Codex | Move the existing Play Bodega Dash poster to the fixed low corner on both Bodega menus.
 
 OUT | Codex | Kept one shared location-aware CTA per menu. Reused the existing shell and form layering, with a smaller mobile inset and focus scroll clearance. Existing menu content, graphic, destinations and assets unchanged. Validate the checked PR before owner-authorized release.
+
+IN | Codex | 2026-12-22 | Implement the approved mobile engineering showcase in APP/web on codex/mobile-engineering-showcase. Keep existing QR routes and deployment settings intact.
+
+OUT | Codex | 2026-12-22 | Mobile showcase implemented on codex/mobile-engineering-showcase for review. The original crest dissolves into Ironvale. Added the local QR price demo, case study and new café game links. Removed older game promotions from the home and restaurant pages. Production build, scoped lint, browser interaction checks and visual comparisons passed. See design-qa.md for coverage. No production release or changes to existing games, customer data, QR destinations or deployment settings.

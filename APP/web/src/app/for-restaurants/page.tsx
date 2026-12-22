@@ -42,14 +42,14 @@ const included = [
 
 const proof = [
   { label: "Colattao — live client menu", href: "https://colattao-cafe-rush.vercel.app/menu", note: "Public menu with categories, descriptions and prices" },
-  { label: "Penalty Shootout — playable demo", href: "/penalty-shootout", note: "Game-engine demo; your launch is separately verified" },
+  { label: "Colattao Dash — playable demo", href: "https://colattao-dash.thony.chatgpt.site/", note: "Try a café game. We verify your selected game before launch." },
 ];
 
 export default function ForRestaurantsPage(): React.JSX.Element {
   return (
     <main className={`${display.variable} ${styles.page}`}>
       <section className={styles.hero}>
-        <Link className={styles.proofLink} href="/">Fina Calle consulting <span aria-hidden="true">↗</span></Link>
+        <Link className={styles.proofLink} href="/">Fina Calle <span aria-hidden="true">↗</span></Link>
         <p className={styles.kicker}>Restaurant packages · Virginia Beach</p>
         <h1 className={styles.headline}>
           Your menu,<br />
@@ -68,7 +68,7 @@ export default function ForRestaurantsPage(): React.JSX.Element {
       </section>
 
       <section className={styles.section} aria-labelledby="proof-title">
-        <h2 id="proof-title" className={styles.sectionTitle}>See the work and the demo</h2>
+        <h2 id="proof-title" className={styles.sectionTitle}>Explore a café menu and game</h2>
         <ul className={styles.proofList}>
           {proof.map((item) => (
             <li key={item.href} className={styles.proofRow}>

@@ -1,3 +1,28 @@
+# Fina Calle mobile engineering showcase
+
+final result: passed
+
+## Comparison
+
+Reviewed the approved mobile homepage, Ironvale and QR menu concepts against the Chromium render of the production Next.js build at 390 × 844 CSS pixels, touch emulation, device scale 1. Each 2:1 portrait concept was fitted to the viewport without stretching and aligned to the top. The comparisons in the review workspace have the reference on the left and the rendered page on the right.
+
+- `/workspace/output/checks/review-home.png` — the same mechanical crest and original QR pixels, gold and blue fragments, two headline lines, one primary action above the artwork. The rendered button ends at y=395. The secondary project link remains visible.
+- `/workspace/output/checks/review-ironvale.png` — landscape art fills the mobile crop. The play link and engineering disclosure are both visible. Opening the disclosure shows the actual Ironvale map. The landscape is an illustration, separate from the game capture.
+- `/workspace/output/checks/review-menu.png` — thumb controls and guest preview follow the concept. The cafe image is illustrative. Its table sign is not a working QR destination. The implementation adds local feedback, bounds and reset.
+- `/workspace/output/checks/before-after-phone.png` and `before-after-desktop.png` compare the original and revised page tops at 390 × 844 and 1440 × 960. The original local development capture includes the Next.js development badge.
+
+## Corrections and verification
+
+Rechecked the desktop two-column client section, short-window art bounds, mobile text contrast over the café photograph, sticky masthead clearance and keyboard focus on every linked section. The logo starts intact on tall phones. Scrolling forward converts the crest to particles and reveals the game art. Reversing restores the mark. Reduced motion shows static imagery, including when the setting changes after load.
+
+Tested 320 × 640, 360 × 780, 375 × 667, 390 × 844 and 980, 430 × 932, 768 × 1024, 844 × 390, 900 × 660, 1024 × 768, 1366 × 768 and 1440 × 960 in Chromium. No horizontal overflow. Primary and sample actions have at least 48 CSS pixels of height. Verified keyboard skip, menu dismissal, section focus, disclosure, draft separation, 25-cent changes, update, reset, limits and reload. No game fetch or form submission on page load. The support, intake, restaurant, case study and existing direct game routes returned 200 locally. All three linked games returned their public title pages without authentication.
+
+The production build and targeted ESLint passed. Repository lint reported six existing warnings in the lead arcade. Axe reported no automated WCAG A/AA findings on the expanded page at 390 and 1440. The local Next server lacks Vercel's platform-only analytics endpoint. It was the sole 404 and excluded from local asset checks. Hosted telemetry, physical-device Safari and game mechanics are outside these checks.
+
+No blocking visual findings remain. Minor type and illustration differences from the concepts reflect the live fonts, original crest and responsive artwork. The review is scoped to the marketing site. Existing menus, QR routes, owner accounts and game implementations remain unchanged.
+
+---
+
 # Maracaibo signwriter design QA
 
 final result: passed

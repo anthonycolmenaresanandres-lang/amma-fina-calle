@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-const motionTargets = "[data-motion-reveal], [data-motion-plate]";
 const dustPalette = [
   [231, 188, 104],
   [105, 168, 255],
@@ -244,17 +243,9 @@ function setupDust(root: HTMLElement, canvas: HTMLCanvasElement) {
   let cancelled = false;
   let listening = false;
   let scenes: DustScene[] = [];
-  let journeyStage = 0;
   let viewportHeight = window.innerHeight;
   let viewportWidth = window.innerWidth;
   let pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-  const journeyPages = Array.from(
-    root.querySelectorAll<HTMLElement>("[data-page]"),
-  );
-  const journeySteps = Array.from(
-    root.querySelectorAll<HTMLElement>("[data-journey-rail] > span"),
-  );
-
   const resize = () => {
     viewportWidth = window.innerWidth;
     viewportHeight = window.innerHeight;
@@ -273,13 +264,10 @@ function setupDust(root: HTMLElement, canvas: HTMLCanvasElement) {
     const sceneFrames = scenes.map((scene) => {
       const pageRect = scene.target.getBoundingClientRect();
       const targetRect = scene.targetImage.getBoundingClientRect();
-      const startLine = viewportHeight * 0.96;
-      const endLine = viewportHeight * (viewportWidth <= 680 ? 0.12 : 0.16);
-      const targetOffset = Math.max(0, targetRect.top - pageRect.top);
-      const morphDistance = Math.max(
-        viewportHeight * 0.84,
-        startLine - endLine + targetOffset,
-      );
+      // Even on a tall phone the crest starts intact. Finish the transition
+      // while there is still room to see the game art above the fold.
+      const startLine = Math.min(viewportHeight * 0.96, pageRect.top + window.scrollY);
+      const morphDistance = startLine * 0.59;
 
       return {
         progress: clamp((startLine - pageRect.top) / morphDistance),
@@ -288,34 +276,11 @@ function setupDust(root: HTMLElement, canvas: HTMLCanvasElement) {
         targetRect,
       };
     });
-    const journeyFrames = journeyPages.map((page) =>
-      page.getBoundingClientRect(),
-    );
-
     canvas.dataset.dustFrame = String(drawCount);
 
-    const journeyLine = viewportHeight * 0.52;
-    const nextJourneyStage = journeyFrames.reduce(
-      (stage, rect, index) => (rect.top <= journeyLine ? index + 1 : stage),
-      1,
-    );
-
-    if (nextJourneyStage !== journeyStage) {
-      journeyStage = nextJourneyStage;
-      root.dataset.journeyStage = String(journeyStage);
-      journeySteps.forEach((step, index) => {
-        step.dataset.journeyState =
-          index + 1 < journeyStage
-            ? "complete"
-            : index + 1 === journeyStage
-              ? "current"
-              : "pending";
-      });
-    }
-
     sceneFrames.forEach(({ progress, scene, sourceRect, targetRect }) => {
-      const imageOpacity = 1 - smoothstep(0.012, 0.09, progress);
-      const targetImageOpacity = smoothstep(0.76, 0.985, progress);
+      const imageOpacity = 1 - smoothstep(0.04, 0.32, progress);
+      const targetImageOpacity = smoothstep(0.53, 0.92, progress);
       scene.image.style.setProperty(
         "--dust-source-opacity",
         String(scene.baseOpacity * imageOpacity),
@@ -327,13 +292,25 @@ function setupDust(root: HTMLElement, canvas: HTMLCanvasElement) {
       scene.image.dataset.dustProgress = progress.toFixed(3);
       scene.targetImage.dataset.dustProgress = progress.toFixed(3);
 
-      if (progress <= 0.002 || progress >= 0.998) {
+      // Carry the crest’s gold, blue and white fragments into the scroll effect.
+      if (imageOpacity > 0 && sourceRect.top < viewportHeight) {
+        const scale = sourceRect.width / 270;
+        for (let i = 0; i < 94; i++) {
+          const [r, g, b] = dustPalette[i % dustPalette.length];
+          const x = sourceRect.left + sourceRect.width * (0.88 + 0.23 * seededRandom(i));
+          const y = sourceRect.top + sourceRect.height * (0.09 + 0.75 * seededRandom(i + 100));
+          context.fillStyle = `rgb(${r} ${g} ${b} / ${imageOpacity * (0.35 + 0.65 * seededRandom(i + 300))})`;
+          context.fillRect(x, y, (1 + seededRandom(i + 200) * 9) * scale, 1.5 * scale);
+        }
+      }
+
+      if (progress <= 0.08 || progress >= 0.95) {
         return;
       }
 
       activeScenes += 1;
-      const canvasIn = smoothstep(0.012, 0.075, progress);
-      const canvasOut = 1 - smoothstep(0.94, 1, progress);
+      const canvasIn = smoothstep(0.08, 0.32, progress);
+      const canvasOut = 1 - smoothstep(0.67, 0.95, progress);
       const travel = smoothstep(0.04, 0.95, progress);
       const sourceCellSize =
         Math.max(
@@ -478,7 +455,6 @@ function setupDust(root: HTMLElement, canvas: HTMLCanvasElement) {
     });
     root.dataset.dust = "ready";
     root.dataset.dustSources = String(scenes.length);
-    root.dataset.journey = "ready";
     root.dataset.dustParticles = String(
       scenes.reduce((total, scene) => total + scene.particles.length, 0),
     );
@@ -518,11 +494,8 @@ function setupDust(root: HTMLElement, canvas: HTMLCanvasElement) {
     delete root.dataset.dust;
     delete root.dataset.dustParticles;
     delete root.dataset.dustSources;
-    delete root.dataset.journey;
-    delete root.dataset.journeyStage;
     delete canvas.dataset.dustActive;
     delete canvas.dataset.dustFrame;
-    journeySteps.forEach((step) => delete step.dataset.journeyState);
   };
 }
 
@@ -541,51 +514,24 @@ export function LandingMotion({ canvasClassName }: LandingMotionProps) {
       return;
     }
 
-    const targets = Array.from(root.querySelectorAll<HTMLElement>(motionTargets));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cleanupDust: (() => void) | undefined;
+    const syncMotion = () => {
+      cleanupDust?.();
+      cleanupDust = undefined;
+      if (reducedMotion.matches) {
+        root.dataset.dust = "static";
+        return;
+      }
+      cleanupDust = setupDust(root, canvas);
+    };
 
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-      root.dataset.motion = "static";
-      root.dataset.dust = "static";
-      targets.forEach((target) => {
-        target.dataset.motionState = "visible";
-      });
-
-      return () => {
-        delete root.dataset.motion;
-        delete root.dataset.dust;
-        targets.forEach((target) => delete target.dataset.motionState);
-      };
-    }
-
-    root.dataset.motion = "ready";
-    const cleanupDust = setupDust(root, canvas);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
-
-          const target = entry.target as HTMLElement;
-          target.dataset.motionState = "visible";
-          observer.unobserve(target);
-        });
-      },
-      {
-        rootMargin: "0px 0px -10% 0px",
-        threshold: 0.14,
-      },
-    );
-
-    targets.forEach((target) => observer.observe(target));
-
+    syncMotion();
+    reducedMotion.addEventListener("change", syncMotion);
     return () => {
-      observer.disconnect();
-      cleanupDust();
-      delete root.dataset.motion;
-      targets.forEach((target) => delete target.dataset.motionState);
+      reducedMotion.removeEventListener("change", syncMotion);
+      cleanupDust?.();
+      delete root.dataset.dust;
     };
   }, []);
 
