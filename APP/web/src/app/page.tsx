@@ -17,7 +17,7 @@ const display = Barlow_Condensed({
 });
 
 const title = "Fina Calle | Websites, QR menus and games in Virginia Beach";
-const description = "Try the games and QR menus we build for local businesses. Explore Ironvale, change a sample menu and see our work for Virginia Beach cafés.";
+const description = "Try the games and QR menus we build for local businesses. Explore our game showcase, change a sample menu and see our work for Virginia Beach cafés.";
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
@@ -74,11 +74,64 @@ function Ironvale() {
           </figure>
           <div className={styles.notes}>
             <h4>How much belongs on the map?</h4>
-            <p>We put the troop count beside each fortress so players can compare targets at a glance. Selecting Castillo San Felipe reveals 44 defenders and 460 in spoils.</p>
+            <p>We put the troop count beside each fortress so players can compare targets at a glance. This earlier build shows Castillo San Felipe with 44 defenders and 460 in spoils; the live game now has an expanded garrison.</p>
             <p>The details open over the map, keeping the route and nearby threats in view while the player decides whether to attack.</p>
           </div>
         </div>
       </details>
+    </section>
+  );
+}
+
+const publicGames = [
+  { title: "Ironvale", genre: "3D strategy", body: "A real-time warband campaign and siege battles across three castles.", href: "https://ironvale-battle-for-the-vale.thony.chatgpt.site/" },
+  { title: "Skyswarm", genre: "3D flight arcade", body: "An original arcade flight game set along the Virginia Beach coast.", href: "https://skyswarm-flight.thony.chatgpt.site/" },
+  { title: "Colattao Dash", genre: "Branded runner", body: "A coffee-house adventure built for guests on their phones.", href: "https://colattao-dash.thony.chatgpt.site/" },
+  { title: "Bodega Dash", genre: "Branded runner", body: "A Virginia Beach café runner with two location editions.", href: "https://bodega-boulevard-arcade.thony.chatgpt.site/" },
+];
+
+const developmentGames = [
+  { title: "Fina · Vesper", genre: "Fantasy action", body: "Third-person aerial action, swordplay and a cinematic story." },
+  { title: "Good vs Evil", genre: "Fighting game", body: "Opposing champions, transformations and a duel-based campaign." },
+  { title: "The Eighth Bell", genre: "3D fighting game", body: "A clocktower adventure with a series of increasingly challenging duels." },
+  { title: "Sunset Rush", genre: "Arcade racing", body: "Pixel-art racing through coastal roads, neon traffic and desert tracks." },
+  { title: "Colattao · The Last Drop", genre: "Coffee arcade", body: "A winding counter, pastries to dodge and coffee to keep." },
+  { title: "Room Breaker", genre: "Phone game experiment", body: "A room-smashing playtest exploring interactive mobile spaces." },
+  { title: "Night Shift Maze", genre: "Maze arcade", body: "Collect coffee beans and outmaneuver obstacles across three café mazes." },
+  { title: "Boardwalk Breakaway", genre: "Arcade experiments", body: "Two Virginia Beach experiments: a kart racer and a seaside runner." },
+  { title: "City Dash: Virginia Beach", genre: "City runner", body: "An Oceanfront runner prototype inspired by local scenery." },
+  { title: "Escape the Bomb", genre: "3D game development", body: "An early game environment and gameplay prototype; not a public release." },
+];
+
+function GamesShowcase() {
+  return (
+    <section tabIndex={-1} id="games" className={styles.catalogue} aria-labelledby="catalogue-title">
+      <p className={styles.label}>Fina Calle <span>/</span> Game studio</p>
+      <h2 id="catalogue-title" className={styles.heading}>Our games.<em>Play and explore.</em></h2>
+      <p className={styles.lead}>Original games for local businesses, and experimental worlds built in our studio.</p>
+      <h3 className={styles.catalogueGroup}>Playable releases</h3>
+      <ul className={styles.gameGrid}>
+        {publicGames.map((game) => (
+          <li key={game.title} className={styles.gameCard}>
+            <p className={styles.label}>{game.genre}</p>
+            <h4>{game.title}</h4>
+            <p className={styles.gameDescription}>{game.body}</p>
+            <ExternalLink href={game.href}>Play {game.title}</ExternalLink>
+          </li>
+        ))}
+      </ul>
+      <h3 className={styles.catalogueGroup}>In development</h3>
+      <p className={styles.catalogueNote}>A look at what we’re working on. These builds are not open for public play yet.</p>
+      <ul className={styles.gameGrid}>
+        {developmentGames.map((game) => (
+          <li key={game.title} className={styles.gameCard}>
+            <p className={styles.label}>{game.genre}</p>
+            <h4>{game.title}</h4>
+            <p className={styles.gameDescription}>{game.body}</p>
+            <span className={styles.gameBadge}>Work in progress</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -174,6 +227,7 @@ export default function Home() {
         </section>
 
         <Ironvale />
+        <GamesShowcase />
         <Restaurants />
         <ClientWork />
 
