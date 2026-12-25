@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { restaurantCampaign } from "@/lib/restaurant-ads/campaign";
 import styles from "./landing.module.css";
 
 // Package inquiries use the existing public intake. Only report receipt when
@@ -21,6 +23,7 @@ const formCopy = {
     submit: "Request the plan in writing",
     sending: "Sending…",
     progress: "Sending your inquiry…",
+    measure: "Optional. Let Fina Calle record the ad source and share the ad click ID, page and request time with OpenAI to measure this ad. Your form answers stay private.",
     privacy: "We use these details to review your inquiry and reply. This form does not start a subscription or authorize payment.",
     success: "Your restaurant-plan inquiry was received. We will use your contact details to reply about the scope. No subscription or charge has started.",
     error: "We could not confirm receipt. Your details are still here. Check your restaurant name and contact details, then retry, or",
@@ -40,6 +43,7 @@ const formCopy = {
     submit: "Solicitar una propuesta por escrito",
     sending: "Enviando…",
     progress: "Estamos enviando tu solicitud…",
+    measure: "Opcional. Permito que Fina Calle registre el origen del anuncio y comparta con OpenAI el identificador del clic, la página y la hora de la solicitud para medir el anuncio. No se compartirán mis respuestas con OpenAI.",
     privacy: "Usaremos estos datos para revisar tu solicitud y responderte. Enviar este formulario no inicia una suscripción ni autoriza ningún cobro.",
     success: "Recibimos tu solicitud. Te contactaremos para revisar los detalles del plan. No se ha iniciado ninguna suscripción ni se ha realizado ningún cobro.",
     error: "No pudimos confirmar la recepción. Tus datos siguen en el formulario. Revisa el nombre del restaurante y tus datos de contacto. Vuelve a intentarlo o",
@@ -53,7 +57,34 @@ const subscribeToHydration = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export default function LeadForm({ locale = "en" }: { locale?: "en" | "es" }): React.JSX.Element {
+function paidQuery() {
+  try {
+    if (window.top !== window.self || navigator.doNotTrack === "1" ||
+        (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl ||
+        /(?:^|;\s*)traffic_internal=1(?:;|$)/.test(document.cookie) ||
+        sessionStorage.getItem("traffic-qa") === "1" || sessionStorage.getItem("traffic-internal") === "1") return "";
+    return restaurantCampaign(new URLSearchParams(window.location.search))?.toString() ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function OfferLanguageLink({ href, lang, measureAds, children }: {
+  href: string; lang: "en" | "es"; measureAds: boolean; children: React.ReactNode;
+}) {
+  const hydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
+  const query = measureAds && hydrated ? paidQuery() : "";
+  return (
+    <Link className={styles.language} href={query ? href + "?" + query : href}
+      prefetch={query ? false : undefined} lang={lang} hrefLang={lang === "en" ? "en-US" : "es-US"}>
+      {children}
+    </Link>
+  );
+}
+
+export default function LeadForm({ locale = "en", measureAds = false }: {
+  locale?: "en" | "es"; measureAds?: boolean;
+}): React.JSX.Element {
   const copy = formCopy[locale];
   const isHydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
   const [business, setBusiness] = useState("");
@@ -99,6 +130,8 @@ export default function LeadForm({ locale = "en" }: { locale?: "en" | "es" }): R
       ].join("\n"),
     );
     formData.set("sourcePage", "for-restaurants package inquiry");
+    const attribution = measureAds && event.currentTarget.querySelector("#lead-measure:checked") ? paidQuery() : "";
+    if (attribution) formData.set("measureAd", "yes");
     formData.set("company", "");
 
     const controller = new AbortController();
@@ -108,6 +141,9 @@ export default function LeadForm({ locale = "en" }: { locale?: "en" | "es" }): R
       const response = await fetch("/api/customer-requests", {
         method: "POST",
         body: formData,
+        // Only the opted-in request carries the allowlisted campaign parameters.
+        referrer: attribution ? window.location.origin + window.location.pathname + "?" + attribution : "",
+        referrerPolicy: "same-origin",
         signal: controller.signal,
       });
       const receipt: unknown = await response.json();
@@ -228,6 +264,12 @@ export default function LeadForm({ locale = "en" }: { locale?: "en" | "es" }): R
         </p>
       ) : null}
 
+      {measureAds && isHydrated && paidQuery() ? (
+        <label className={styles.measure} htmlFor="lead-measure">
+          <input type="checkbox" id="lead-measure" name="measureAd" autoComplete="off" />
+          <span>{copy.measure}</span>
+        </label>
+      ) : null}
       <button className={styles.submit} type="submit" disabled={status === "loading"}>
         {status === "loading" ? copy.sending : copy.submit}
       </button>

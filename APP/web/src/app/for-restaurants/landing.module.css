@@ -516,6 +516,30 @@
   opacity: 0.5;
 }
 
+.measure {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.measure input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.12rem 0 0;
+  accent-color: var(--gold);
+}
+
+.measure input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .formNote {
   margin-top: 0.9rem;
   color: var(--muted);

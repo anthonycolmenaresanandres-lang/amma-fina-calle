@@ -68,6 +68,8 @@ const beforeSend=analytics.default().props.beforeSend;
 assert.equal(beforeSend({type:'pageview',url:'https://finacalleos.com/el-mariachi?traffic_qa=1'}),null);
 assert.equal(beforeSend({type:'pageview',url:'https://finacalleos.com/el-mariachi/play'}),null);
 state.clear();const genuine={type:'pageview',url:'https://finacalleos.com/el-mariachi'};assert.equal(beforeSend(genuine),genuine);
+assert.equal(beforeSend({type:'pageview',url:'https://finacalleos.com/for-restaurants?utm_source=chatgpt&oppref=private&olref=private'}).url,
+  'https://finacalleos.com/for-restaurants?utm_source=chatgpt');
 console.log('PASS native Analytics excludes QA and subsequent same-tab QA navigation while preserving genuine views');
 // Execute the actual component's button handlers and original round engine.
 // Effects/renderers are intentionally idle; no browser or live events involved.
