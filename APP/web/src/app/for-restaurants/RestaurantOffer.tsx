@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Barlow_Condensed, Bodoni_Moda } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
-import LeadForm from "./LeadForm";
+import LeadForm, { OfferLanguageLink } from "./LeadForm";
+import { measurementEnabled } from "@/lib/restaurant-ads/conversions";
 import RestaurantPlanTool from "./RestaurantPlanTool";
 import styles from "./landing.module.css";
 
@@ -58,6 +59,8 @@ export function restaurantMetadata(locale: Locale): Metadata {
   const url = paths[locale];
   return {
     title, description,
+    // Don't repeat the landing query on requests for analytics or other pages.
+    referrer: "strict-origin",
     alternates: {
       canonical: url,
       languages: { "en-US": paths.en, "es-US": paths.es, "x-default": paths.en },
@@ -128,6 +131,7 @@ const questions = {
 };
 
 export default function RestaurantOffer({ locale }: { locale: Locale }) {
+  const measureAds = measurementEnabled();
   const es = locale === "es";
   const copy = summaries[locale];
   const url = origin + paths[locale];
@@ -195,9 +199,9 @@ export default function RestaurantOffer({ locale }: { locale: Locale }) {
           <a href={game.href}>{es ? "Jugar" : "Play the game"}</a>
           <a href={study.href}>{es ? "Caso real" : "Case study"}</a>
         </nav>
-        <Link className={styles.language} href={es ? paths.en : paths.es} lang={es ? "en" : "es"} hrefLang={es ? "en-US" : "es-US"}>
+        <OfferLanguageLink measureAds={measureAds} href={es ? paths.en : paths.es} lang={es ? "en" : "es"}>
           {es ? "English" : "Español"} <ArrowUpRight aria-hidden="true" />
-        </Link>
+        </OfferLanguageLink>
       </header>
 
       <section id="offer" className={styles.hero} tabIndex={-1} aria-labelledby="offer-title">
@@ -289,7 +293,7 @@ export default function RestaurantOffer({ locale }: { locale: Locale }) {
             ? "Dinos cómo se llama tu restaurante y dónde podemos responderte. Si ya tienes un menú en línea, puedes compartir el enlace."
             : "Share your restaurant name and a reply email or phone number. If your menu is already online, you can include the link. We’ll review your needs and prepare a written proposal."}
         </p>
-        <LeadForm locale={locale} />
+        <LeadForm locale={locale} measureAds={measureAds} />
         <p className={styles.lede}>
           {es ? "¿Buscas asesoría para tu negocio? " : "Looking for broader business consulting? "}
           <Link className={styles.proofLink} href="/request-update">{es ? "Solicita una consulta" : "Start a consultation inquiry"}</Link>.

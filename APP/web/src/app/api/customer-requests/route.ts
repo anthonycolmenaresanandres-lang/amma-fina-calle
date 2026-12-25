@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { restaurantMeasurement, reportRestaurantLead } from "@/lib/restaurant-ads/conversions";
 import { requestReceipt } from "@/lib/requests/receipt";
 import {
   persistChangeRequest,
@@ -147,6 +148,7 @@ export async function POST(request: Request) {
   }
 
   const referenceId = `AMMA-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+  const measurement = restaurantMeasurement(request, formData, sourcePage, requestType);
 
   const payload = {
     businessName,
@@ -155,7 +157,7 @@ export async function POST(request: Request) {
     requestType,
     priority,
     message,
-    sourcePage,
+    sourcePage: measurement ? `${sourcePage} · ChatGPT Ads / Fina Calle QR Menus (opt-in)` : sourcePage,
     referenceId,
     filesReceived: files.length,
   };
@@ -173,6 +175,13 @@ export async function POST(request: Request) {
   ]);
 
   const receipt = requestReceipt(persistResult.persisted, emailResult.sent);
+  if (receipt.ok && measurement) {
+    const confirmedAt = Date.now();
+    after(async () => {
+      const result = await reportRestaurantLead(measurement, confirmedAt);
+      console.info("[restaurant-ads]", result);
+    });
+  }
   return NextResponse.json({
     ...receipt,
     referenceId,
