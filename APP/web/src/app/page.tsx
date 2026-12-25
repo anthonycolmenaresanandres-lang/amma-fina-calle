@@ -47,6 +47,36 @@ function ExternalLink({ href, children, primary = false }: {
   );
 }
 
+const highlights = [
+  {
+    name: "Colattao", label: "Live café menu", href: "https://colattao-cafe-rush.vercel.app/menu",
+    image: "/assets/colattao/colattao-menu-hero-4x5-v1.webp", position: "50% 29%",
+  },
+  {
+    name: "Bodega Cafe", label: "Menu & game", href: "https://bodegacafe757.com/",
+    image: "/assets/bodega/fall/cafe-interior.webp", position: "50% 0%",
+  },
+  {
+    name: "Ironvale", label: "Strategy game", href: "#demos",
+    image: "/assets/showcase/ironvale.webp", position: "50% 50%",
+  },
+];
+
+function Highlights() {
+  return (
+    <section id="highlights" tabIndex={-1} className={styles.highlights} aria-label="Featured menus and game">
+      {highlights.map(({ name, label, image, position, href }) => (
+        <a className={styles.highlight} key={href} href={href}>
+          <Image src={image} fill alt="" style={{ objectPosition: position }}
+            sizes="(max-width: 599px) 90vw, (max-width: 899px) 32rem, (max-width: 1400px) 29vw, 403px" />
+          <span className={styles.label}>{label}</span>
+          <span className={styles.highlightName} translate="no">{name} <ArrowUpRight aria-hidden="true" /></span>
+        </a>
+      ))}
+    </section>
+  );
+}
+
 function Ironvale() {
   return (
     <section tabIndex={-1} id="demos" data-page="02" className={styles.feature} aria-labelledby="game-title">
@@ -231,8 +261,13 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.label}>Virginia Beach, VA <span>/</span> Family-owned</p>
             <h1 id="hero-title">Try what <em>we build.</em></h1>
-            <p className={styles.lead}>We build websites, restaurant QR menus and games in Virginia Beach.</p>
-            <a className={styles.primary} href="#demos">Explore the demos <ArrowDown aria-hidden="true" /></a>
+            <p className={styles.lead}>We build websites, QR menus and games for restaurants and local businesses in Virginia Beach.</p>
+            <div className={styles.heroActions}>
+              <a className={styles.primary} href="#highlights">Explore the demos <ArrowDown aria-hidden="true" /></a>
+              <Link className={styles.underlined} href="/for-restaurants">
+                Restaurant QR menus and pricing <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
           <div className={styles.instrument}>
             <div className={styles.orbit} aria-hidden="true" />
@@ -245,14 +280,12 @@ export default function Home() {
               data-dust-next="02"
               data-dust-next-image="proof"
               preload
-              sizes="(max-width: 540px) 72vw, (max-width: 900px) 360px, (max-width: 1440px) 39vw, 556px"
+              sizes="(max-width: 540px) 72vw, (max-width: 900px) 360px, (max-width: 1440px) 34vw, 470px"
             />
           </div>
-          <Link className={styles.underlined} href="/for-restaurants">
-            Restaurant QR menus and pricing <ArrowUpRight aria-hidden="true" />
-          </Link>
         </section>
 
+        <Highlights />
         <Ironvale />
         <GamesShowcase />
         <Restaurants />

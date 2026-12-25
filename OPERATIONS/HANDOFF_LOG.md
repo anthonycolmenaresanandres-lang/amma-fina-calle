@@ -1,5 +1,13 @@
 # Handoff Log - canonical cross-agent check-in / check-out
 
+## 2026-12-25 OUT - visual identity and discovery
+
+Prepared the approved visual release using the original crest, scroll animation, café photos and Ironvale. The bilingual offer retains pricing, examples, intake and read-only lookup. The release standard now covers the approved design, interactive and reduced-motion paths, static access and independent search. Local build and launch checks passed. Chromium verified the scroll transition, static fallback, menu demo, keyboard menu and simulated inquiry receipts. No real forms sent. Verify the public pages after release. Keep the one-week follow-up separate from a direct read.
+
+## 2026-12-25 IN - visual identity and discovery
+
+Anthony approved the two-page design and live release with original artwork, animations and discovery intact. Branch codex/visual-launch-standard-20261225 from d439bbd. Keep the public restaurant pages bilingual, protect guest URLs, intake and pricing, and update the standing launch checks.
+
 ## 2026-12-25 OUT - restaurant search and comparison
 
 Staged a bilingual offer with direct links to the local example, pricing and written proposal. The public IndexNow proof is restricted to finacalleos.com. The manual notifier accepts only public sitemap URLs and defaults to a dry run. Build, discovery, traffic, targeted lint, mobile and desktop checks passed. Both local form simulations kept data when delivery was unconfirmed. Use the production URLs for verification and one notification after the protected release. Keep comparative fit and name-free discovery separate. The initial brand-free searches had weak geographic coverage.

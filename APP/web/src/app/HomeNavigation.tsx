@@ -7,9 +7,9 @@ import styles from "./page.module.css";
 
 const links = [
   { label: "Games", href: "#games" },
-  { label: "QR menu demo", href: "#restaurants" },
+  { label: "Restaurant QR menus", href: "/for-restaurants" },
+  { label: "Menu demo", href: "#restaurants" },
   { label: "Client work", href: "#work" },
-  { label: "Process", href: "#process" },
   { label: "Support", href: "/contact#support" },
 ];
 
