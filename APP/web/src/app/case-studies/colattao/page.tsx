@@ -1,16 +1,16 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Colattao café menu case study | Fina Calle",
+  title: "Colattao Coffee House menu in Virginia Beach | Fina Calle",
   alternates: { canonical: "/case-studies/colattao" },
   openGraph: {
     url: "/case-studies/colattao",
-    title: "Colattao café menu case study | Fina Calle",
+    title: "Colattao Coffee House menu in Virginia Beach | Fina Calle",
     description: "Visitors and page views from one café menu’s first 30 days.",
     images: ["/og.png"],
   },
   description:
-    "A transparent first-30-day production snapshot from a live local cafe experience.",
+    "Explore the live mobile menu for Colattao Coffee House in Virginia Beach and see visitor and page view counts for the first 30 days.",
 };
 
 const metrics = [
@@ -23,10 +23,10 @@ export default function ColattaoCaseStudyPage() {
     <main className="min-h-dvh overflow-hidden bg-[#07100d] px-5 py-6 text-[#f6f1e8] sm:px-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <header className="flex items-center justify-between text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-[#d8c49a]">
-          <Link href="/case-studies" className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8c49a]">
+          <Link href="/" className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8c49a]">
             Fina Calle
           </Link>
-          <span>Verified local proof</span>
+          <span>Virginia Beach</span>
         </header>
 
         <section className="grid min-h-[calc(100dvh-4rem)] content-center gap-12 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -34,17 +34,17 @@ export default function ColattaoCaseStudyPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#d8b36d]">
               First 30 days
             </p>
-            <h1 className="mt-5 max-w-2xl text-5xl font-semibold leading-[0.94] tracking-[-0.045em] sm:text-7xl">
-              A local menu people actually opened.
+            <h1 className="mt-5 max-w-2xl text-5xl text-balance font-semibold leading-[0.94] tracking-[-0.045em] sm:text-7xl">
+              Colattao’s café menu
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-[#c7cec8] sm:text-lg">
-              One live cafe experience: mobile menu, branded game direction, and an owner update path.
+              At Colattao Coffee House in Virginia Beach, guests can check prices, browse seasonal drinks and open Colattao Dash from the café’s mobile menu.
             </p>
             <a
               href="https://colattao-cafe-rush.vercel.app/menu"
               className="mt-8 inline-flex min-h-11 items-center border-b border-[#d8b36d] text-sm font-semibold uppercase tracking-[0.16em] text-[#f4d99c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4d99c]"
             >
-              Open the live example
+              Open the café menu
             </a>
           </div>
 
@@ -62,11 +62,14 @@ export default function ColattaoCaseStudyPage() {
               ))}
             </div>
             <p className="mt-6 max-w-xl text-sm leading-6 text-[#aeb8b1]">
-              Source: account-native Vercel Production Analytics, first 30-day window, verified by the business owner. These are traffic counts, not QR scans, customers, revenue, or sales lift.
+              The business owner verified the first 30 days in Vercel Production Analytics. These figures measure web traffic only. They cannot establish QR scans, customer counts or sales.
             </p>
             <p className="mt-4 max-w-xl text-sm leading-6 text-[#aeb8b1]">
-              Your result will depend on placement, traffic, offer, and execution. We start with one clearly scoped location and measure what happens.
+              For your restaurant, we can build and host a QR menu with one existing guest game and a private owner portal.
             </p>
+            <Link className="mt-5 inline-flex min-h-11 items-center text-[#f4d99c] underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4" href="/for-restaurants">
+              Restaurant QR menus, pricing and proposals
+            </Link>
           </div>
         </section>
       </div>

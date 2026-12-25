@@ -8,11 +8,53 @@ import styles from "./landing.module.css";
 
 type SubmitStatus = "idle" | "loading" | "success" | "error";
 
+const formCopy = {
+  en: {
+    business: "Restaurant name",
+    businessPlaceholder: "e.g. Ocean View Cantina…",
+    name: "Your name",
+    optional: "(optional)",
+    contact: "Email or phone",
+    contactPlaceholder: "Email or phone for your reply…",
+    note: "Anything we should know",
+    notePlaceholder: "Your current menu link or what you need…",
+    submit: "Request the plan in writing",
+    sending: "Sending…",
+    progress: "Sending your inquiry…",
+    privacy: "We use these details to review your inquiry and reply. This form does not start a subscription or authorize payment.",
+    success: "Your restaurant-plan inquiry was received. We will use your contact details to reply about the scope. No subscription or charge has started.",
+    error: "We could not confirm receipt. Your details are still here. Check your restaurant name and contact details, then retry, or",
+    email: "email Fina Calle",
+    noScript: "JavaScript is needed to send this form. You can",
+    noScriptEnd: " to request a restaurant plan instead.",
+  },
+  es: {
+    business: "Nombre del restaurante",
+    businessPlaceholder: "Ej. Cafetería del Mar…",
+    name: "Tu nombre",
+    optional: "(opcional)",
+    contact: "Correo electrónico o teléfono",
+    contactPlaceholder: "Tu correo o teléfono…",
+    note: "¿Qué necesitas?",
+    notePlaceholder: "Comparte el enlace a tu menú actual o cuéntanos qué necesitas…",
+    submit: "Solicitar una propuesta por escrito",
+    sending: "Enviando…",
+    progress: "Estamos enviando tu solicitud…",
+    privacy: "Usaremos estos datos para revisar tu solicitud y responderte. Enviar este formulario no inicia una suscripción ni autoriza ningún cobro.",
+    success: "Recibimos tu solicitud. Te contactaremos para revisar los detalles del plan. No se ha iniciado ninguna suscripción ni se ha realizado ningún cobro.",
+    error: "No pudimos confirmar la recepción. Tus datos siguen en el formulario. Revisa el nombre del restaurante y tus datos de contacto. Vuelve a intentarlo o",
+    email: "escríbenos por correo",
+    noScript: "Para enviar este formulario necesitas activar JavaScript. Si lo prefieres,",
+    noScriptEnd: " para solicitar la propuesta.",
+  },
+};
+
 const subscribeToHydration = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export default function LeadForm(): React.JSX.Element {
+export default function LeadForm({ locale = "en" }: { locale?: "en" | "es" }): React.JSX.Element {
+  const copy = formCopy[locale];
   const isHydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
   const [business, setBusiness] = useState("");
   const [name, setName] = useState("");
@@ -96,23 +138,23 @@ export default function LeadForm(): React.JSX.Element {
 
   if (status === "success") {
     return (
-      <p ref={feedbackRef} className={styles.success} role="status" tabIndex={-1}>
-        Your restaurant-plan inquiry was received. We will use your contact details to reply
-        about the scope. No subscription or charge has started.
+      <p lang={locale} ref={feedbackRef} className={styles.success} role="status" tabIndex={-1}>
+        {copy.success}
       </p>
     );
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} aria-busy={status === "loading"}>
+    <form lang={locale} className={styles.form} onSubmit={onSubmit} aria-busy={status === "loading"}>
       <noscript>
         <p className={styles.formNote}>
-          JavaScript is needed to send this form. You can <a className={styles.proofLink} href="mailto:Ammaventuresvb@gmail.com">email Fina Calle</a> to request a restaurant plan instead.
+          {copy.noScript}{" "}
+          <a className={styles.proofLink} href="mailto:Ammaventuresvb@gmail.com">{copy.email}</a>{copy.noScriptEnd}
         </p>
       </noscript>
       <fieldset disabled={!isHydrated || status === "loading"}>
       <div className={styles.field}>
-        <label className={styles.label} htmlFor="lead-business">Restaurant name</label>
+        <label className={styles.label} htmlFor="lead-business">{copy.business}</label>
         <input
           id="lead-business"
           name="businessName"
@@ -123,14 +165,14 @@ export default function LeadForm(): React.JSX.Element {
           maxLength={200}
           disabled={status === "loading"}
           autoComplete="organization"
-          placeholder="e.g. Ocean View Cantina…"
+          placeholder={copy.businessPlaceholder}
         />
       </div>
 
       <div className={styles.fieldRow}>
         <div className={styles.field}>
           <label className={styles.label} htmlFor="lead-name">
-            Your name <span className={styles.optional}>(optional)</span>
+            {copy.name} <span className={styles.optional}>{copy.optional}</span>
           </label>
           <input
             id="lead-name"
@@ -144,7 +186,7 @@ export default function LeadForm(): React.JSX.Element {
           />
         </div>
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="lead-contact">Email or phone</label>
+          <label className={styles.label} htmlFor="lead-contact">{copy.contact}</label>
           <input
             id="lead-contact"
             name="contactInfo"
@@ -157,14 +199,14 @@ export default function LeadForm(): React.JSX.Element {
             spellCheck={false}
             maxLength={300}
             disabled={status === "loading"}
-            placeholder="Email or phone for your reply…"
+            placeholder={copy.contactPlaceholder}
           />
         </div>
       </div>
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor="lead-note">
-          Anything we should know <span className={styles.optional}>(optional)</span>
+          {copy.note} <span className={styles.optional}>{copy.optional}</span>
         </label>
         <textarea
           id="lead-note"
@@ -175,25 +217,22 @@ export default function LeadForm(): React.JSX.Element {
           onChange={(e) => setNote(e.target.value)}
           maxLength={3000}
           disabled={status === "loading"}
-          placeholder="Your current menu link or what you need…"
+          placeholder={copy.notePlaceholder}
         />
       </div>
 
       {status === "error" ? (
         <p ref={feedbackRef} className={styles.error} role="alert" tabIndex={-1}>
-          We could not confirm receipt. Your details are still here. Check your restaurant name
-          and contact details, then retry, or <a className={styles.proofLink} href="mailto:Ammaventuresvb@gmail.com">email Fina Calle</a>.
+          {copy.error}{" "}
+          <a className={styles.proofLink} href="mailto:Ammaventuresvb@gmail.com">{copy.email}</a>.
         </p>
       ) : null}
 
       <button className={styles.submit} type="submit" disabled={status === "loading"}>
-        {status === "loading" ? "Sending…" : "Request the plan in writing"}
+        {status === "loading" ? copy.sending : copy.submit}
       </button>
-      <p className={styles.formNote} role="status">{status === "loading" ? "Sending your inquiry…" : ""}</p>
-      <p className={styles.formNote}>
-        We use these details to review your inquiry and reply. This form does not start
-        a subscription or authorize payment.
-      </p>
+      <p className={styles.formNote} role="status">{status === "loading" ? copy.progress : ""}</p>
+      <p className={styles.formNote}>{copy.privacy}</p>
       </fieldset>
     </form>
   );

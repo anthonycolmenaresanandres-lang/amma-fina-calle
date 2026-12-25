@@ -83,6 +83,9 @@ async function main(): Promise<void> {
   check("json array payload parsed", parseDrainPayload(arrayPayload).length === 1);
   check("garbage payload is empty, not thrown", parseDrainPayload("not json at all").length === 0);
   check("same project Bodega host stays Bodega", siteForPublicVisit("bodegacafe757.com", "/demo/bodega")?.id === "bodega");
+  check("Spanish restaurant offer only belongs to the marketing domain",
+    siteForPublicVisit("finacalleos.com", "/es/para-restaurantes")?.id === "fina-calle" &&
+    !siteForPublicVisit("bodegacafe757.com", "/es/para-restaurantes"));
   const sharedRoots = parseDrainPayload(JSON.stringify([
     { ...shared, eventType: "pageview", deviceId: 700, origin: "https://bodegacafe757.com", path: "/" },
     { ...shared, eventType: "pageview", deviceId: 701, origin: "https://finacalleos.com", path: "/" },

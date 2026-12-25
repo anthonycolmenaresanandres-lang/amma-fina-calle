@@ -39,7 +39,7 @@ export const TRAFFIC_SITES: readonly TrafficSite[] = [
     // owner/customer portals and internal tools are deliberately not counted
     // as Fina Calle traffic merely because they share this hostname.
     publicPaths: [
-      "/", "/for-restaurants", "/systems", "/contact", "/case-studies",
+      "/", "/for-restaurants", "/es/para-restaurantes", "/systems", "/contact", "/case-studies",
       "/case-studies/colattao", "/news", "/news/about",
       "/news/:article",
       "/content-engine", "/rd", "/research-and-development/paybridge", "/request-update", "/discover", "/band",
