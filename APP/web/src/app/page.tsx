@@ -88,6 +88,7 @@ const publicGames = [
   { title: "Skyswarm", genre: "3D flight arcade", body: "An original arcade flight game set along the Virginia Beach coast.", href: "https://skyswarm-flight.thony.chatgpt.site/" },
   { title: "Colattao Dash", genre: "Branded runner", body: "A coffee-house adventure built for guests on their phones.", href: "https://colattao-dash.thony.chatgpt.site/" },
   { title: "Bodega Dash", genre: "Branded runner", body: "A Virginia Beach café runner with two location editions.", href: "https://bodega-boulevard-arcade.thony.chatgpt.site/" },
+  { title: "Maracaibo Street Football", genre: "Restaurant demo", body: "A three-a-side arcade football match designed for a restaurant menu experience.", href: "https://finacalleos.com/play/maracaibo-street-football" },
 ];
 
 const developmentGames = [
