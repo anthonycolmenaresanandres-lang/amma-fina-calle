@@ -10,6 +10,7 @@
     "bodega-traffic:selftest": "tsx scripts/bodega-traffic-dashboard-selftest.ts",
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/discovery-check.mjs",
     "start": "next start",
     "lint": "eslint",
     "traffic:today": "tsx scripts/traffic-today.ts",

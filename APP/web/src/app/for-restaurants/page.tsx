@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Bodoni_Moda } from "next/font/google";
 import LeadForm from "./LeadForm";
+import RestaurantPlanTool from "./RestaurantPlanTool";
 import styles from "./landing.module.css";
 
 // Restaurant package details follow SALES_DEMO_PACKAGE/CORE_OFFER_199.md.
@@ -15,10 +16,48 @@ const display = Bodoni_Moda({
   variable: "--font-fc-display",
 });
 
+const planPath = "/for-restaurants";
+const title = "QR menus and guest games for Virginia Beach restaurants | Fina Calle";
+const minimumUSD = 199;
+const price = `$${minimumUSD}/month per location`;
+const exclusions =
+  "Ordering, payments, checkout and POS integration are excluded. Physical printing, table-specific service, additional users or training, promotion management, analytics reports and other custom work are scoped and priced separately. Consulting and custom digital work require their own written scope.";
+const description =
+  `Update menu prices without reprinting your guest QR code. Fina Calle includes a branded mobile menu, one existing game and an owner portal from ${price}.`;
+
 export const metadata: Metadata = {
-  title: "QR menus for Virginia Beach restaurants | Fina Calle OS",
-  description:
-    "Restaurant packages starting at $199/month per location: a branded menu, stable QR, existing game module and private owner portal. Written scope before approval.",
+  title,
+  description,
+  alternates: { canonical: planPath },
+  openGraph: { title, description, url: planPath, type: "website", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+};
+
+const restaurantService = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://finacalleos.com/for-restaurants#service",
+  name: "Fina Calle restaurant QR menu and game",
+  description,
+  url: "https://finacalleos.com/for-restaurants",
+  provider: {
+    "@type": "Organization",
+    "@id": "https://finacalleos.com/#organization",
+    name: "Fina Calle",
+    url: "https://finacalleos.com/",
+  },
+  areaServed: { "@type": "City", name: "Virginia Beach, Virginia" },
+  offers: {
+    "@type": "Offer",
+    url: "https://finacalleos.com/for-restaurants#start",
+    description: "Request the plan in writing. Setup, timing, update limits and recurring terms depend on the written proposal.",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      minPrice: minimumUSD,
+      priceCurrency: "USD",
+      unitText: "month per location",
+    },
+  },
 };
 
 const included = [
@@ -48,6 +87,19 @@ const proof = [
 export default function ForRestaurantsPage(): React.JSX.Element {
   return (
     <main className={`${display.variable} ${styles.page}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantService).replace(/</g, "\\u003c") }}
+      />
+      <RestaurantPlanTool
+        plan={{
+          ...restaurantService,
+          included,
+          proof,
+          exclusions,
+          inquiry: "Restaurant name and a reply email or phone are required. The inquiry does not start a subscription or authorize a charge.",
+        }}
+      />
       <section className={styles.hero}>
         <Link className={styles.proofLink} href="/">Fina Calle <span aria-hidden="true">↗</span></Link>
         <p className={styles.kicker}>Restaurant packages · Virginia Beach</p>
@@ -60,7 +112,7 @@ export default function ForRestaurantsPage(): React.JSX.Element {
           We handle the technical setup and confirm what your location needs before you approve.
         </p>
         <p className={styles.price}>
-          <strong>Starting at $199/month per location.</strong> Your written proposal defines
+          <strong>Starting at {price}.</strong> Your written proposal defines
           setup, launch timing, update limits and recurring terms before approval.
         </p>
         <a className={styles.cta} href="#start">Request the plan in writing</a>
@@ -89,12 +141,7 @@ export default function ForRestaurantsPage(): React.JSX.Element {
             </article>
           ))}
         </div>
-        <p className={styles.honesty}>
-          Ordering, payments, checkout and POS integration are excluded. Physical printing,
-          table-specific service, additional users or training, promotion management,
-          analytics reports and other custom work are scoped and priced separately.
-          Consulting and custom digital work require their own written scope.
-        </p>
+        <p className={styles.honesty}>{exclusions}</p>
       </section>
 
       <section id="start" className={styles.section} aria-labelledby="start-title">

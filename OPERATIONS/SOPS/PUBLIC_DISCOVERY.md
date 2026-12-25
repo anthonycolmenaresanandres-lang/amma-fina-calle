@@ -1,0 +1,22 @@
+# Discovery for personal agents and human buyers
+
+Apply this during launch planning and release review for every public service, app, download, game or campaign. The release owner records evidence in the private launch record. Do not expose private previews, test builds, customer records, signed URLs, private tools or admin routes.
+
+## Before release
+
+- Identify the buyer, task, limitations, verified example and one next step. Include the currency, starting versus fixed price, billing unit, licensing and delivery terms where relevant. Confirm that demo or free access is distinguished from paid access. Check any localized copy for the same promises.
+- Give each public offer a stable, signed-out destination. Make the essentials visible in ordinary page text. Link to it with a descriptive name from a public page. On a site we control, check the page title, description, self-canonical, share URL, access rules, indexing eligibility and appropriate structured data. Preserve training restrictions. On a marketplace, use its supported listing fields and disclosure rules.
+- For a static Fina Calle marketing page, add the approved public path to APP/web/src/app/sitemap.ts. Check public/llms.txt for stale or missing public links. Run npm run build in APP/web. The postbuild check inspects rendered pages and sitemap files without external requests. News keeps its own sitemap. Give a dynamic page or separate domain its own public URL test instead of including it in the static list.
+- If providing an optional site tool, expose only current public facts. Keep the ordinary web path working. A price lookup may never send a request, transmit contact information, authorize terms, start billing or execute a purchase. Check registration, denial and teardown in a compatible browser. Label simulated calls separately.
+- Capture a baseline before changing a live offer. Keep the same unbranded prompts for comparison. For a new offer mark its baseline unavailable until public.
+
+## Verify the actual release
+
+1. Inspect the public URL signed out on a phone and desktop. Check the preferred URL, visible price and unit, exclusions, public proof and action destination. Verify free versus paid files or booking terms using approved test methods. Stop promotion if the answer misstates material terms, sends without consent or reaches a broken destination.
+2. Test discovery in a separate fresh session without seller files, connected organization data, account memory, brand names, domain hints or a supplied link. Ask for up to three options for a real need, a budget or location, and a constraint. Include Spanish when appropriate. Example question — Which Virginia Beach providers offer a QR menu I can update without reprinting the code and a game for café guests? Give starting prices, limits and proposal links.
+3. Record date, channel, exact prompt, cited URLs, position if found, material errors and the next action. Distinguish a real Dot run, other assistants, marketplace search and search-engine checks. Exclude blocked runs, unusable result sets and guided trials from blind rates. A known URL or a session with seller memory tests comprehension only.
+4. Count accurate recommendations with working links over completed blind trials. Track qualified inquiries, written approvals and confirmed purchases separately. A crawler visit is not an order. Check again after indexing or a material change. When visibility is low, inspect public access, internal links and index coverage before changing price or copy. Retest one change at a time.
+
+## Release record
+
+Offer and public URL · owner and release date · confirmed terms and proof · action checked · surface and language · blind result and citations · guided result · issues or pending work · next check. Keep personal details out of this record.

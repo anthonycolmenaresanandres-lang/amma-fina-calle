@@ -30,6 +30,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     host: "https://finacalleos.com",
-    sitemap: "https://finacalleos.com/news/sitemap.xml",
+    sitemap: ["https://finacalleos.com/sitemap.xml", "https://finacalleos.com/news/sitemap.xml"],
   };
 }

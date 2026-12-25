@@ -1,5 +1,13 @@
 # Handoff Log - canonical cross-agent check-in / check-out
 
+## 2026-12-25 OUT - public discovery implementation
+
+Prepared self-canonicals, primary sitemap, schema, optional read-only service lookup and standing launch checks. Local production build, postbuild checks and lint passed. Chromium verified the no-tool path and a simulated tool read and teardown. No submissions. Verify live URLs after merge. Direct reads, generic search trials and an actual Dot run are distinct.
+
+## 2026-12-25 IN - public discovery release
+
+Anthony authorized the Fina Calle release and a standing launch check. Isolated cloud branch codex/agent-discovery-20261225 from 8f30a50. Only public content and launch guidance enter this repo. Independent download artifacts stay separate.
+
 ## 2026-10-05 OUT - Maracaibo image integration ready for protected release
 
 Added the exact 994x1582 stadium and 993x1584 transparent pitch images behind existing markings, goal and cartoon actors in the saved full-screen Penalty Rush. Optional loading retains primitive fallback; Back to menu, match rules and multiplayer are unchanged. Isolated branch source/diff review and Git whitespace check complete. No extra local tests, lint/build or browser QA per Anthony. Automatic CI, protected PR merge and deployment metadata are the remaining release gates.
