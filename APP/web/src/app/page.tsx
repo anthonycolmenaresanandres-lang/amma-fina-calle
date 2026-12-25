@@ -201,6 +201,19 @@ export default function Home() {
       <a href="#main-content" className={styles.skip}>Skip to content</a>
       <HomeNavigation />
       <main id="main-content" tabIndex={-1}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "@id": "https://finacalleos.com/#organization",
+              name: "Fina Calle",
+              url: "https://finacalleos.com/",
+              parentOrganization: { "@type": "Organization", name: "AMMA Ventures LLC" },
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
             <p className={styles.label}>Virginia Beach, VA <span>/</span> Family-owned</p>

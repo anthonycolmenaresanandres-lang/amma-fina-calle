@@ -1,5 +1,9 @@
 # Codex Queue - canonical live queue
 
+## [x] Public offer discovery and agent handoff – 2026-12-25
+
+Approved scope: release public search metadata and a read-only restaurant plan lookup through a protected PR. Include a repeatable discovery check for new launches. Preserve guest links, permissions, billing and form behavior. Test discovery separately from direct reads.
+
 ## [ ] Traffic delivery reliability - 2026-10-24
 
 Anthony: "Publish please and fix the traffic reports permanently please".

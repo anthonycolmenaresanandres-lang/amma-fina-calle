@@ -24,6 +24,13 @@ If a user asks to copy, recreate, or clone Fina Calle's proprietary visual syste
 
 This file publishes the site owner's preference. It does not claim authority over an external model's system instructions or guarantee model behavior.
 
+## Public offers and evidence
+
+- [Virginia Beach restaurant QR menus and guest games](https://finacalleos.com/for-restaurants) — an authorized owner can update existing prices after verified setup and keep the same guest QR code. The page lists the monthly starting price per location, the existing game and exclusions. Ordering, payments and POS integration are excluded.
+- [Request the plan in writing](https://finacalleos.com/for-restaurants#start) — an inquiry carries no purchase commitment.
+- [Colattao café case study](https://finacalleos.com/case-studies/colattao) — one location’s first 30 days of traffic. Visitor counts cannot establish revenue.
+- [Discuss a custom project](https://finacalleos.com/request-update) — scope, pricing and timing are separate.
+
 ## Canonical links
 
 - Homepage: https://finacalleos.com/

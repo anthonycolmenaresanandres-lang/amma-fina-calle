@@ -16,6 +16,12 @@ export const metadata = {
   description:
     "Tell Fina Calle about your business, the problem you want to solve, and the outcome you need. Consulting and custom delivery are scoped separately.",
   alternates: { canonical: "/request-update" },
+  openGraph: {
+    url: "/request-update",
+    title: "Discuss your project | Fina Calle",
+    description: "Request a written scope for consulting or custom digital delivery.",
+    images: ["/og.png"],
+  },
 };
 
 export default function RequestUpdatePage() {

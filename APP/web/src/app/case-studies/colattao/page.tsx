@@ -1,7 +1,14 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Local Proof | Fina Calle OS",
+  title: "Colattao café menu case study | Fina Calle",
+  alternates: { canonical: "/case-studies/colattao" },
+  openGraph: {
+    url: "/case-studies/colattao",
+    title: "Colattao café menu case study | Fina Calle",
+    description: "Visitors and page views from one café menu’s first 30 days.",
+    images: ["/og.png"],
+  },
   description:
     "A transparent first-30-day production snapshot from a live local cafe experience.",
 };
