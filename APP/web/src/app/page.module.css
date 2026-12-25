@@ -532,3 +532,50 @@
   .dustCanvas { display: none; }
   .page .instrument img, .world img { opacity: 1; }
 }
+
+/* Game catalogue: preserve a readable text-first treatment at small widths. */
+.catalogue {
+  padding: clamp(2.5rem, 7vw, 6rem) var(--gutter);
+  border-top: var(--rule);
+}
+.catalogue .heading { max-width: 22ch; }
+.catalogue .lead { max-width: 44ch; }
+.catalogueGroup {
+  color: var(--cream);
+  font-size: clamp(1.22rem, 3vw, 1.5rem);
+  font-weight: 720;
+  margin-block: 2.4rem .95rem;
+}
+.catalogueNote {
+  color: #d1cfcb;
+  max-width: 46ch;
+  margin: -.35rem 0 1rem;
+  line-height: 1.5;
+}
+.gameGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  gap: .85rem;
+}
+.gameCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.1rem;
+  border: var(--rule);
+  background: #100f0d;
+}
+.gameCard h4 {
+  color: var(--cream);
+  font: 800 clamp(1.7rem, 5vw, 2.2rem)/1 var(--font-fc-display), sans-serif;
+  margin-top: .45rem;
+  overflow-wrap: anywhere;
+}
+.gameDescription { color: #d9d7d2; line-height: 1.5; margin: .65rem 0 1.1rem; }
+.gameCard .row { margin-top: auto; font-size: 1rem; }
+.gameBadge { margin-top: auto; color: var(--gold); font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; }
+@media (min-width: 900px) {
+  .gameGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .gameCard { padding: 1.35rem; }
+}

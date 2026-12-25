@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./page.module.css";
 
 const links = [
-  { label: "Ironvale", href: "#demos" },
+  { label: "Games", href: "#games" },
   { label: "QR menu demo", href: "#restaurants" },
   { label: "Client work", href: "#work" },
   { label: "Process", href: "#process" },
