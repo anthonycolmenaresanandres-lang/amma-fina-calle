@@ -17,6 +17,10 @@ Apply this during launch planning and release review for every public service, a
 3. Record date, channel, exact prompt, cited URLs, position if found, material errors and the next action. Distinguish a real Dot run, other assistants, marketplace search and search-engine checks. Exclude blocked runs, unusable result sets and guided trials from blind rates. A known URL or a session with seller memory tests comprehension only.
 4. Count accurate recommendations with working links over completed blind trials. Track qualified inquiries, written approvals and confirmed purchases separately. A crawler visit is not an order. Check again after indexing or a material change. When visibility is low, inspect public access, internal links and index coverage before changing price or copy. Retest one change at a time.
 
+## Notify participating search engines
+
+For an approved Fina Calle production release, use only newly published or materially changed public paths. From APP/web, run `node scripts/notify-indexnow.mjs /for-restaurants` with the actual changed paths to check the live verification file, sitemap, status and canonical URLs. Confirm that the release is visible. Add `--submit` before the paths to send one batch to IndexNow. Log the response once. A 202 means validation is pending. A 200 acknowledges receipt. Neither establishes inclusion or ranking. Never submit unchanged pages on a schedule, previews, signed URLs or client domains. See [IndexNow](https://www.indexnow.org/documentation).
+
 ## Release record
 
 Offer and public URL · owner and release date · confirmed terms and proof · action checked · surface and language · blind result and citations · guided result · issues or pending work · next check. Keep personal details out of this record.

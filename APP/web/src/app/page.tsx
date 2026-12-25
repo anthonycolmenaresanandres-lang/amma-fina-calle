@@ -17,7 +17,7 @@ const display = Barlow_Condensed({
 });
 
 const title = "Fina Calle | Websites, QR menus and games in Virginia Beach";
-const description = "Try the games and QR menus we build for local businesses. Explore our game showcase, change a sample menu and see our work for Virginia Beach cafés.";
+const description = "We build websites, games and managed QR menus for Virginia Beach restaurants and cafés. Try a price change, play a guest game and see monthly pricing.";
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
@@ -151,12 +151,12 @@ function Restaurants() {
       <MenuDemo />
       <div className={styles.package}>
         <div>
-          <h3>Restaurant menus</h3>
+          <h3>Managed restaurant QR menus with a guest game</h3>
           <p>Starting at <strong>$199/month per location.</strong></p>
           <p>Consulting and custom work require a separate written scope.</p>
         </div>
         <Link className={styles.underlined} href="/for-restaurants">
-          See packages <ArrowUpRight aria-hidden="true" />
+          QR menu pricing and setup <ArrowUpRight aria-hidden="true" />
         </Link>
       </div>
     </section>
@@ -210,7 +210,20 @@ export default function Home() {
               "@id": "https://finacalleos.com/#organization",
               name: "Fina Calle",
               url: "https://finacalleos.com/",
-              parentOrganization: { "@type": "Organization", name: "AMMA Ventures LLC" },
+              legalName: "AMMA Ventures LLC",
+              alternateName: "Fina Calle OS",
+              description,
+              areaServed: { "@type": "City", name: "Virginia Beach, Virginia" },
+              sameAs: ["https://www.instagram.com/fina_calle/"],
+              makesOffer: {
+                "@type": "Offer",
+                url: "https://finacalleos.com/for-restaurants",
+                itemOffered: {
+                  "@type": "Service",
+                  "@id": "https://finacalleos.com/for-restaurants#service",
+                  name: "Managed QR menu and guest game for restaurants and cafés",
+                },
+              },
             }).replace(/</g, "\\u003c"),
           }}
         />
@@ -218,7 +231,7 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.label}>Virginia Beach, VA <span>/</span> Family-owned</p>
             <h1 id="hero-title">Try what <em>we build.</em></h1>
-            <p className={styles.lead}>We build websites, QR menus and games for local businesses.</p>
+            <p className={styles.lead}>We build websites, restaurant QR menus and games in Virginia Beach.</p>
             <a className={styles.primary} href="#demos">Explore the demos <ArrowDown aria-hidden="true" /></a>
           </div>
           <div className={styles.instrument}>
@@ -235,8 +248,8 @@ export default function Home() {
               sizes="(max-width: 540px) 72vw, (max-width: 900px) 360px, (max-width: 1440px) 39vw, 556px"
             />
           </div>
-          <Link className={styles.underlined} href="/request-update">
-            Discuss a project <ArrowUpRight aria-hidden="true" />
+          <Link className={styles.underlined} href="/for-restaurants">
+            Restaurant QR menus and pricing <ArrowUpRight aria-hidden="true" />
           </Link>
         </section>
 

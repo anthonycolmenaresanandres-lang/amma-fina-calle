@@ -33,7 +33,7 @@ for (const url of urls) {
   assert.doesNotMatch(head, /<meta[^>]*name="robots"[^>]*noindex/i);
   pages.set(pathname, html);
 }
-for (const path of ["/", "/for-restaurants", "/case-studies/colattao", "/request-update"]) {
+for (const path of ["/", "/for-restaurants", "/es/para-restaurantes", "/case-studies/colattao", "/request-update"]) {
   assert.ok(pages.has(path), "Missing public URL " + path);
 }
 
@@ -60,7 +60,36 @@ assert.ok(plan.description.includes(amount));
 for (const path of ["/", "/for-restaurants"]) {
   assert.ok(plain(path).includes("Starting at " + amount), "Visible price disagrees on " + path);
 }
-assert.match(pages.get("/"), /href="\/for-restaurants"/);
-assert.match(pages.get("/for-restaurants"), /id="start"/);
-assert.match(plain("/for-restaurants"), /POS integration are excluded/);
-console.log("Discovery checks passed for", urls.length, "public URLs, both sitemaps and restaurant offer.");
+const en = "/for-restaurants";
+const es = "/es/para-restaurantes";
+const study = "/case-studies/colattao";
+assert.equal(company.makesOffer.itemOffered["@id"], plan["@id"]);
+assert.match(pages.get("/"), /href="\/for-restaurants"[^>]*>Restaurant QR menus and pricing/);
+assert.match(pages.get(study), /href="\/for-restaurants"/);
+for (const [path, other] of [[en, es], [es, en]]) {
+  const service = schema(path, "Service");
+  assert.equal(service["@id"], plan["@id"]);
+  assert.equal(service.offers.url, origin + path + "#start");
+  assert.equal(service.offers.priceSpecification.minPrice, price.minPrice);
+  assert.equal(service.offers.priceSpecification.priceCurrency, "USD");
+  assert.equal(service.subjectOf.url, origin + study);
+  const html = pages.get(path);
+  const head = html.split("</head>")[0];
+  for (const [language, target] of [["en-US", en], ["es-US", es], ["x-default", en]]) {
+    assert.ok(head.toLowerCase().includes(`hreflang="${language}" href="${origin}${target}"`.toLowerCase()),
+      "Missing language alternate " + language + " on " + path);
+  }
+  assert.ok(html.includes(`href="${other}"`));
+  assert.ok(html.includes(`href="${origin}${study}"`));
+  assert.match(html, /id="start"/);
+  assert.match(html, /href="#start"/);
+  assert.match(plain(path), /Virginia Beach/);
+}
+assert.match(plain(en), /POS integration are excluded/);
+const spanishPrice = "US$" + price.minPrice + " al mes por local";
+assert.ok(plain(es).includes("Desde " + spanishPrice));
+assert.ok(schema(es, "Service").description.includes(spanishPrice));
+assert.match(plain(es), /no incluye pedidos, pagos/);
+assert.match(pages.get(es), /<main lang="es"/);
+assert.match(plain(es), /Solicitar una propuesta por escrito/);
+console.log("Discovery checks passed for", urls.length, "public URLs, both sitemaps and both restaurant languages.");

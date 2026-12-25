@@ -1,5 +1,13 @@
 # Handoff Log - canonical cross-agent check-in / check-out
 
+## 2026-12-25 OUT - restaurant search and comparison
+
+Staged a bilingual offer with direct links to the local example, pricing and written proposal. The public IndexNow proof is restricted to finacalleos.com. The manual notifier accepts only public sitemap URLs and defaults to a dry run. Build, discovery, traffic, targeted lint, mobile and desktop checks passed. Both local form simulations kept data when delivery was unconfirmed. Use the production URLs for verification and one notification after the protected release. Keep comparative fit and name-free discovery separate. The initial brand-free searches had weak geographic coverage.
+
+## 2026-12-25 IN - restaurant search and comparison
+
+Anthony authorized live changes for name-free discovery. Branch codex/restaurant-discovery-20261225 from ebd5442. Limit edits to public restaurant discovery, first-party evidence, checks and launch notes. Preserve client destinations, pricing, data handling and the inquiry workflow.
+
 ## 2026-12-25 OUT - public discovery implementation
 
 Prepared self-canonicals, primary sitemap, schema, optional read-only service lookup and standing launch checks. Local production build, postbuild checks and lint passed. Chromium verified the no-tool path and a simulated tool read and teardown. No submissions. Verify live URLs after merge. Direct reads, generic search trials and an actual Dot run are distinct.

@@ -1,5 +1,9 @@
 # Codex Queue - canonical live queue
 
+## [x] Restaurant search and comparison – 2026-12-25
+
+Improve visibility for Virginia Beach restaurant buyers in English and Spanish. Verify published pages, search visibility and comparative fit separately.
+
 ## [x] Public offer discovery and agent handoff – 2026-12-25
 
 Approved scope: release public search metadata and a read-only restaurant plan lookup through a protected PR. Include a repeatable discovery check for new launches. Preserve guest links, permissions, billing and form behavior. Test discovery separately from direct reads.
