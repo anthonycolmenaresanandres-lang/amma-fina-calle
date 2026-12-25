@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Bodoni_Moda } from "next/font/google";
+import { Barlow_Condensed, Bodoni_Moda } from "next/font/google";
+import { ArrowUpRight } from "lucide-react";
 import LeadForm from "./LeadForm";
 import RestaurantPlanTool from "./RestaurantPlanTool";
 import styles from "./landing.module.css";
 
 // Both languages describe the same offer in SALES_DEMO_PACKAGE/CORE_OFFER_199.md.
+const brand = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: "800",
+  display: "swap",
+  variable: "--font-fc-brand",
+});
+
 const display = Bodoni_Moda({
   subsets: ["latin"],
   weight: "variable",
@@ -141,6 +150,7 @@ export default function RestaurantOffer({ locale }: { locale: Locale }) {
     },
   ];
 
+  const [menu, game, study] = proof;
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -154,7 +164,7 @@ export default function RestaurantOffer({ locale }: { locale: Locale }) {
       name: "Fina Calle", url: origin + "/",
     },
     areaServed: { "@type": "City", name: "Virginia Beach, Virginia" },
-    subjectOf: { "@type": "Article", url: proof[2].href, name: "Colattao Coffee House menu in Virginia Beach" },
+    subjectOf: { "@type": "Article", url: study.href, name: "Colattao Coffee House menu in Virginia Beach" },
     offers: {
       "@type": "Offer",
       url: url + "#start",
@@ -167,7 +177,7 @@ export default function RestaurantOffer({ locale }: { locale: Locale }) {
   };
 
   return (
-    <main lang={locale} className={`${display.variable} ${styles.page}`}>
+    <main lang={locale} className={`${display.variable} ${brand.variable} ${styles.page}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(service).replace(/</g, "\\u003c") }}
@@ -175,43 +185,79 @@ export default function RestaurantOffer({ locale }: { locale: Locale }) {
       <RestaurantPlanTool plan={{
         ...service, included, proof, exclusions: copy.exclusions, inquiry: copy.inquiry,
       }} />
-      <section className={styles.hero}>
-        <div className={styles.masthead}>
-          <Link className={styles.proofLink} href="/" translate="no">Fina Calle</Link>
-          <Link className={styles.proofLink} href={es ? paths.en : paths.es} lang={es ? "en" : "es"} hrefLang={es ? "en-US" : "es-US"}>
-            {es ? "English" : "Español"}
-          </Link>
+      <a className={styles.skip} href="#offer">{es ? "Ir al plan" : "Skip to plan"}</a>
+      <header className={styles.masthead}>
+        <Link className={styles.brand} href="/" translate="no">
+          Fina Calle<span>by AMMA Ventures</span>
+        </Link>
+        <nav className={styles.links} aria-label={es ? "Ejemplos de Colattao" : "Colattao examples"}>
+          <a href={menu.href}>{es ? "Ver menú" : "Live menu"}</a>
+          <a href={game.href}>{es ? "Jugar" : "Play the game"}</a>
+          <a href={study.href}>{es ? "Caso real" : "Case study"}</a>
+        </nav>
+        <Link className={styles.language} href={es ? paths.en : paths.es} lang={es ? "en" : "es"} hrefLang={es ? "en-US" : "es-US"}>
+          {es ? "English" : "Español"} <ArrowUpRight aria-hidden="true" />
+        </Link>
+      </header>
+
+      <section id="offer" className={styles.hero} tabIndex={-1} aria-labelledby="offer-title">
+        <div>
+          <p className={styles.kicker}>
+            {es ? "Menú QR para restaurantes" : "Restaurant QR menus"} <span aria-hidden="true">/</span> Virginia Beach
+          </p>
+          <h1 id="offer-title" className={styles.headline}>
+            {es ? "Tu menú," : "Your menu,"} <em>{es ? "a un solo escaneo." : "one scan away."}</em>
+          </h1>
+          <p className={styles.intro}>
+            {es
+              ? "Creamos y alojamos tu menú digital con un juego para tus clientes. Cuando verifiquemos tu acceso al portal, podrás cambiar precios y marcar platos agotados sin volver a imprimir el código QR."
+              : "We build and host your mobile menu with a game for guests. Once we verify your owner portal, you can change prices and mark dishes sold out without reprinting your QR code."}
+          </p>
+          <p className={styles.price}>{es ? "Desde" : "Starting at"} {prices[locale]}.</p>
+          <p className={styles.terms}>
+            {es
+              ? "Te damos por escrito la configuración, los plazos, los límites de cambios y las condiciones de cobro recurrente. No incluye pedidos, pagos ni integración con el punto de venta (POS)."
+              : "We put setup, timing, update limits and recurring terms in writing. Ordering, payments and POS integration are excluded."}
+          </p>
+          <div className={styles.actions}>
+            <a className={styles.cta} href="#start">{copy.action} <ArrowUpRight aria-hidden="true" /></a>
+            <a className={styles.textLink} href={game.href}>
+              {es ? "Probar el juego" : "Try the game"} <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
         </div>
-        <p className={styles.kicker}>{es ? "Restaurantes y cafeterías" : "Restaurants & cafés"}</p>
-        <h1 className={styles.headline}>
-          {es ? "Menú QR en" : "QR menus for"}<br />
-          <em>Virginia Beach</em>
-        </h1>
-        <p className={styles.lede}>
-          {es
-            ? "En Fina Calle creamos y alojamos tu menú digital con un juego para tus clientes. Cuando verifiquemos tu acceso al portal, podrás cambiar precios y marcar platos agotados sin volver a imprimir el código QR."
-            : "Fina Calle builds and hosts your restaurant’s mobile menu with a game for guests. Once we verify your owner portal, change prices and mark dishes sold out without reprinting the QR code."}
-        </p>
-        <p className={styles.price}>
-          <strong>{es ? "Desde" : "Starting at"} {prices[locale]}.</strong> {copy.terms}
-        </p>
-        <a className={styles.cta} href="#start">{copy.action}</a>
-        <p className={styles.ctaNote}>{es ? "La solicitud no inicia una suscripción ni autoriza cobros." : "An inquiry does not start a subscription or authorize a charge."}</p>
+
+        <a className={styles.photo} href={menu.href}>
+          <Image
+            fill
+            preload
+            src="/assets/colattao/colattao-menu-hero-4x5-v1.webp"
+            sizes="(max-width: 56rem) 90vw, (max-width: 80rem) 39vw, 495px"
+            alt={es ? "Café con leche y pastel de Colattao" : "Colattao latte and pastry"}
+          />
+          <small>{es ? "Virginia Beach / Ver menú" : "Virginia Beach / Live menu"}</small>
+          <strong translate="no">Colattao Coffee House <ArrowUpRight aria-hidden="true" /></strong>
+        </a>
       </section>
 
-      <section className={styles.section} aria-labelledby="proof-title">
-        <h2 id="proof-title" className={styles.sectionTitle}>{es ? "Un ejemplo en Virginia Beach" : "A Virginia Beach café in action"}</h2>
-        <ul className={styles.proofList}>
-          {proof.map((item) => (
-            <li key={item.href} className={styles.proofRow}>
-              <a className={styles.proofLink} href={item.href}>{item.label}</a>
-              <span className={styles.proofNote}>{item.note}</span>
-            </li>
-          ))}
-        </ul>
+      <section className={styles.proof} aria-labelledby="proof-title">
+        <div>
+          <h2 id="proof-title" className={styles.sectionTitle}>{es ? "Los primeros 30 días de Colattao" : "Colattao’s first 30 days"}</h2>
+          <p>{es
+            ? "Vercel registró 2,874 visitantes y 4,599 vistas de página en el menú de la cafetería."
+            : "Vercel recorded 2,874 visitors and 4,599 page views on the café menu."}</p>
+        </div>
+        <div className={styles.actions}>
+          <a className={styles.textLink} href={study.href}>
+            {es ? "Ver el estudio en inglés" : "Read the case study"} <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a className={styles.textLink} href="#details">
+            {es ? "Detalles del plan" : "Full plan details"} <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="included-title">
+      <section id="details" className={styles.section} aria-labelledby="included-title">
         <h2 id="included-title" className={styles.sectionTitle}>{es ? "Qué incluye el plan por local" : "What’s included per location"}</h2>
         <div className={styles.grid}>
           {included.map((item) => (

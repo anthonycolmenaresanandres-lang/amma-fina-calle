@@ -1,6 +1,6 @@
 // Check the actual static pages after Next builds. No credentials or network.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const origin = "https://finacalleos.com";
@@ -92,4 +92,34 @@ assert.ok(schema(es, "Service").description.includes(spanishPrice));
 assert.match(plain(es), /no incluye pedidos, pagos/);
 assert.match(pages.get(es), /<main lang="es"/);
 assert.match(plain(es), /Solicitar una propuesta por escrito/);
-console.log("Discovery checks passed for", urls.length, "public URLs, both sitemaps and both restaurant languages.");
+// Guard the approved art and motion alongside the buyer-facing terms.
+// Read the rendered image tags, never hidden scripts or preload declarations.
+const cafe = "/assets/colattao/colattao-menu-hero-4x5-v1.webp";
+const crest = "/assets/fina-calle-os-logo.png";
+const ironvale = "/assets/showcase/ironvale.webp";
+const bodega = "/assets/bodega/fall/cafe-interior.webp";
+function checkArtwork(path, files) {
+  const rendered = pages.get(path).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const images = rendered.match(/<img\b[^>]+>/g) ?? [];
+  for (const asset of files) {
+    assert.ok(statSync(join("public", asset)).size > 0, "Missing file " + asset);
+    assert.ok(images.some((img) => img.includes(encodeURIComponent(asset)) || img.includes(asset)),
+      "Missing rendered art on " + path + " " + asset);
+  }
+  return rendered;
+}
+const home = checkArtwork("/", [crest, cafe, bodega, ironvale]);
+assert.match(home, /<canvas[^>]*data-dust-canvas/);
+const source = home.match(/<img[^>]*data-dust-source="crest"[^>]*>/)?.[0];
+assert.ok(source?.includes('data-dust-next="02"') && source.includes('data-dust-next-image="proof"'),
+  "The crest must have a matching animation destination");
+assert.match(home, /<section[^>]*id="demos"[^>]*data-page="02"/);
+assert.match(home, /<img[^>]*data-dust-target="proof"/);
+for (const path of [en, es]) {
+  const content = checkArtwork(path, [cafe]);
+  assert.ok(content.includes('href="https://colattao-cafe-rush.vercel.app/menu"'));
+  assert.ok(content.includes('href="https://colattao-dash.thony.chatgpt.site/"'));
+  const heading = content.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1]?.replace(/<[^>]*>/g, "");
+  assert.equal(heading, path === en ? "Your menu, one scan away." : "Tu menú, a un solo escaneo.");
+}
+console.log("Launch checks passed for", urls.length, "public URLs, original art, motion hooks, sitemaps and both restaurant languages.");

@@ -36,6 +36,6 @@ Full rationale and tool map: `OPERATIONS/VISUAL_TOOLKIT.md`.
 
 Full route and installed versions: `OPERATIONS/VIDEO_GAME_VISUAL_TOOLKIT.md`.
 
-## Discovery for every public launch
+## Visual identity and discovery for every public launch
 
-Apply [the public discovery checklist](OPERATIONS/SOPS/PUBLIC_DISCOVERY.md) to every new or changed public product, service or game. Keep private previews and customer-only routes out of search. Verify buyer-facing terms, the anonymous next step and a fresh unbranded search separately. Record actual evidence or an explicit untested status. Do not infer search visibility from a successful direct read.
+Apply [the public discovery checklist](OPERATIONS/SOPS/PUBLIC_DISCOVERY.md) to every new or changed public product, service, game, campaign or listing. Preserve its approved visual identity, working interactions and motion. Check layouts, accessible fallbacks and factual discovery independently. Keep the offer and next step readable when images or scripts are unavailable. Keep private previews and customer-only routes out of search. Verify buyer-facing terms, the anonymous next step and a fresh unbranded search separately. Record actual evidence or an explicit untested status. Do not infer search visibility from a successful direct read.

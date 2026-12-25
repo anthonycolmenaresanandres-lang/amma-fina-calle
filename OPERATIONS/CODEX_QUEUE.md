@@ -1,5 +1,9 @@
 # Codex Queue - canonical live queue
 
+## [x] Visual identity and discovery – 2026-12-25
+
+Implement the approved homepage and restaurant direction with original art and motion. Carry design verification and agent discovery forward to every release. Ship through a tested PR and verify production.
+
 ## [x] Restaurant search and comparison – 2026-12-25
 
 Improve visibility for Virginia Beach restaurant buyers in English and Spanish. Verify published pages, search visibility and comparative fit separately.
