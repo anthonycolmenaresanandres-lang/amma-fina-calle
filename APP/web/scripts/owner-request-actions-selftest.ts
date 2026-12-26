@@ -99,7 +99,14 @@ await check("partial database read fails closed", async () => {
 let persisted = false;
 emailSent = false;
 const route = load("../src/app/api/customer-requests/route.ts", {
-  "next/server": { NextResponse: { json: (body: unknown, options?: { status: number }) => ({ body, status: options?.status ?? 200 }) } },
+  "next/server": {
+    NextResponse: { json: (body: unknown, options?: { status: number }) => ({ body, status: options?.status ?? 200 }) },
+    after: () => assert.fail("Menu updates must never schedule a restaurant ad event"),
+  },
+  "@/lib/restaurant-ads/conversions": load("../src/lib/restaurant-ads/conversions.ts", {
+    "server-only": {},
+    "./campaign": load("../src/lib/restaurant-ads/campaign.ts", {}),
+  }),
   "@/lib/requests/receipt": { requestReceipt },
   "@/lib/requests/intake": {
     persistChangeRequest: async () => ({ persisted }), sendChangeRequestEmail: async () => ({ sent: emailSent }),

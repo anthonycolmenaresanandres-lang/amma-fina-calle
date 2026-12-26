@@ -1,5 +1,13 @@
 # Codex Queue - canonical live queue
 
+## [x] Fina Calle website tracking installation – 2026-12-26
+
+Finish restaurant campaign measurement. Scope the website change to consented source attribution for the two existing restaurant ads. Keep all ads paused. No credential access, new billing, customer submissions or activation of external reporting.
+
+## [x] Fina Calle restaurant ad pilot preflight – 2026-12-25
+
+Prepare two paused ChatGPT ads and tracking for confirmed restaurant plan inquiries, with optional consent, mock tests and a launch checklist. No activation, production deployment, payment, live submissions or credential access.
+
 ## [x] Visual identity and discovery – 2026-12-25
 
 Implement the approved homepage and restaurant direction with original art and motion. Carry design verification and agent discovery forward to every release. Ship through a tested PR and verify production.

@@ -1,5 +1,21 @@
 # Handoff Log - canonical cross-agent check-in / check-out
 
+## 2026-12-26 OUT - website tracking installation
+
+The two approved ads, their group and their shared campaign remain paused. A website-only deployment can use FC_ADS_MODE=local. It tags consented inquiries with the shared source, drops click references and schedules no vendor reporting. A new mode requires fresh consent. Offline traffic tests, owner intake regressions, lint, the build and ten intercepted browser scenarios passed. Untagged forms match previous 390px and 1280px captures in both languages. No real form submissions. External reporting still needs a website source, event linkage, server credentials and separate verification. No public offer or design change requiring a new blind discovery test.
+
+## 2026-12-26 IN - restaurant ad measurement
+
+Continue PR 386 from e3fff48 at Anthony’s request to finish tracking. No ad source is connected. Separate consent for the campaign label from permission to report conversions. Verify both modes with local fixtures. Keep the production ads paused throughout.
+
+## 2026-12-25 OUT - restaurant ad pilot preflight
+
+Prepared two unsaved Ads Manager previews and a default-off website change. Both language versions passed the build, discovery checks, targeted lint, traffic suite and mock receipt, privacy, and retry tests. Browser checks with intercepted submissions passed on a 320px phone. Ordinary form captures match the previous version at 390 and 1280px. No fresh blind search, production activation, customer sends or live API tests. The owner still controls imagery approval, account review, billing, source setup and credentials. Follow OPERATIONS/SOPS/RESTAURANT_AD_MEASUREMENT.md before any release.
+
+## 2026-12-25 IN - restaurant ad pilot
+
+Anthony requested prelaunch setup for the two Fina Calle ads. Work from 90e9526 on codex/fina-calle-ads-preflight-20261225. Keep the bilingual offer and existing intake intact. Account review, consent, billing, production and ad activation remain separate.
+
 ## 2026-12-25 OUT - visual identity and discovery
 
 Prepared the approved visual release using the original crest, scroll animation, café photos and Ironvale. The bilingual offer retains pricing, examples, intake and read-only lookup. The release standard now covers the approved design, interactive and reduced-motion paths, static access and independent search. Local build and launch checks passed. Chromium verified the scroll transition, static fallback, menu demo, keyboard menu and simulated inquiry receipts. No real forms sent. Verify the public pages after release. Keep the one-week follow-up separate from a direct read.

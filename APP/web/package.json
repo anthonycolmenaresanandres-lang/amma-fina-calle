@@ -14,7 +14,7 @@
     "start": "next start",
     "lint": "eslint",
     "traffic:today": "tsx scripts/traffic-today.ts",
-    "traffic:selftest": "tsx scripts/traffic-selftest.ts && tsx scripts/traffic-pipeline-selftest.ts && tsx scripts/traffic-trials-selftest.ts && node scripts/traffic-release-selftest.mjs",
+    "traffic:selftest": "tsx scripts/traffic-selftest.ts && tsx scripts/traffic-pipeline-selftest.ts && tsx scripts/traffic-trials-selftest.ts && node scripts/traffic-release-selftest.mjs && node scripts/restaurant-ads-selftest.mjs",
     "traffic-trials:selftest": "tsx scripts/traffic-trials-selftest.ts",
     "traffic-morning:selftest": "node scripts/traffic-morning-selftest.mjs",
     "owner-app:selftest": "tsx scripts/owner-app-selftest.ts",
