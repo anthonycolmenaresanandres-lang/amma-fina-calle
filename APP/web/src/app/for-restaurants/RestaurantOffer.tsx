@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Barlow_Condensed, Bodoni_Moda } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
 import LeadForm, { OfferLanguageLink } from "./LeadForm";
-import { measurementEnabled } from "@/lib/restaurant-ads/conversions";
+import { measurementMode } from "@/lib/restaurant-ads/conversions";
 import RestaurantPlanTool from "./RestaurantPlanTool";
 import styles from "./landing.module.css";
 
@@ -131,7 +131,7 @@ const questions = {
 };
 
 export default function RestaurantOffer({ locale }: { locale: Locale }) {
-  const measureAds = measurementEnabled();
+  const measureAds = measurementMode();
   const es = locale === "es";
   const copy = summaries[locale];
   const url = origin + paths[locale];

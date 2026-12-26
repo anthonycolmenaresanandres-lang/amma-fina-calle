@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { restaurantCampaign } from "@/lib/restaurant-ads/campaign";
+import { restaurantCampaign, type MeasurementMode } from "@/lib/restaurant-ads/campaign";
 import styles from "./landing.module.css";
 
 // Package inquiries use the existing public intake. Only report receipt when
@@ -23,6 +23,7 @@ const formCopy = {
     submit: "Request the plan in writing",
     sending: "Sending…",
     progress: "Sending your inquiry…",
+    local: "Optional. Let Fina Calle save which campaign brought you here with your inquiry. We won’t share this information with OpenAI.",
     measure: "Optional. Let Fina Calle record the ad source and share the ad click ID, page and request time with OpenAI to measure this ad. Your form answers stay private.",
     privacy: "We use these details to review your inquiry and reply. This form does not start a subscription or authorize payment.",
     success: "Your restaurant-plan inquiry was received. We will use your contact details to reply about the scope. No subscription or charge has started.",
@@ -43,6 +44,7 @@ const formCopy = {
     submit: "Solicitar una propuesta por escrito",
     sending: "Enviando…",
     progress: "Estamos enviando tu solicitud…",
+    local: "Opcional. Permito que Fina Calle guarde junto con mi solicitud qué campaña me trajo aquí. No se compartirá esta información con OpenAI.",
     measure: "Opcional. Permito que Fina Calle registre el origen del anuncio y comparta con OpenAI el identificador del clic, la página y la hora de la solicitud para medir el anuncio. No se compartirán mis respuestas con OpenAI.",
     privacy: "Usaremos estos datos para revisar tu solicitud y responderte. Enviar este formulario no inicia una suscripción ni autoriza ningún cobro.",
     success: "Recibimos tu solicitud. Te contactaremos para revisar los detalles del plan. No se ha iniciado ninguna suscripción ni se ha realizado ningún cobro.",
@@ -57,23 +59,26 @@ const subscribeToHydration = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-function paidQuery() {
+function paidQuery(mode: MeasurementMode) {
+  if (mode === "off") return "";
   try {
     if (window.top !== window.self || navigator.doNotTrack === "1" ||
         (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl ||
         /(?:^|;\s*)traffic_internal=1(?:;|$)/.test(document.cookie) ||
         sessionStorage.getItem("traffic-qa") === "1" || sessionStorage.getItem("traffic-internal") === "1") return "";
-    return restaurantCampaign(new URLSearchParams(window.location.search))?.toString() ?? "";
+    const campaign = restaurantCampaign(new URLSearchParams(window.location.search));
+    if (mode === "local") campaign?.delete("oppref");
+    return campaign?.toString() ?? "";
   } catch {
     return "";
   }
 }
 
 export function OfferLanguageLink({ href, lang, measureAds, children }: {
-  href: string; lang: "en" | "es"; measureAds: boolean; children: React.ReactNode;
+  href: string; lang: "en" | "es"; measureAds: MeasurementMode; children: React.ReactNode;
 }) {
   const hydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
-  const query = measureAds && hydrated ? paidQuery() : "";
+  const query = hydrated ? paidQuery(measureAds) : "";
   return (
     <Link className={styles.language} href={query ? href + "?" + query : href}
       prefetch={query ? false : undefined} lang={lang} hrefLang={lang === "en" ? "en-US" : "es-US"}>
@@ -82,8 +87,8 @@ export function OfferLanguageLink({ href, lang, measureAds, children }: {
   );
 }
 
-export default function LeadForm({ locale = "en", measureAds = false }: {
-  locale?: "en" | "es"; measureAds?: boolean;
+export default function LeadForm({ locale = "en", measureAds = "off" }: {
+  locale?: "en" | "es"; measureAds?: MeasurementMode;
 }): React.JSX.Element {
   const copy = formCopy[locale];
   const isHydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
@@ -130,8 +135,8 @@ export default function LeadForm({ locale = "en", measureAds = false }: {
       ].join("\n"),
     );
     formData.set("sourcePage", "for-restaurants package inquiry");
-    const attribution = measureAds && event.currentTarget.querySelector("#lead-measure:checked") ? paidQuery() : "";
-    if (attribution) formData.set("measureAd", "yes");
+    const attribution = event.currentTarget.querySelector("#lead-measure:checked") ? paidQuery(measureAds) : "";
+    if (attribution) formData.set("measureAd", measureAds);
     formData.set("company", "");
 
     const controller = new AbortController();
@@ -264,10 +269,10 @@ export default function LeadForm({ locale = "en", measureAds = false }: {
         </p>
       ) : null}
 
-      {measureAds && isHydrated && paidQuery() ? (
+      {isHydrated && paidQuery(measureAds) ? (
         <label className={styles.measure} htmlFor="lead-measure">
           <input type="checkbox" id="lead-measure" name="measureAd" autoComplete="off" />
-          <span>{copy.measure}</span>
+          <span>{measureAds === "local" ? copy.local : copy.measure}</span>
         </label>
       ) : null}
       <button className={styles.submit} type="submit" disabled={status === "loading"}>

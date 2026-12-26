@@ -55,7 +55,7 @@ async function submit({ headers = {}, fields = {}, status = 200, count = 0 } = {
   for (const [name, value] of Object.entries({
     sourcePage, requestType: "Question for AMMA", priority: "Normal",
     businessName: "Private café", contactName: "Private owner", contactInfo: "owner@example.invalid",
-    message: "Private note", measureAd: "yes", ...fields,
+    message: "Private note", measureAd: env.FC_ADS_MODE, ...fields,
   })) for (const item of [value].flat()) form.append(name, item);
   record = undefined;
   posts.length = 0;
@@ -80,7 +80,7 @@ for (const headers of [
   assert.equal(record.sourcePage, sourcePage);
 }
 await submit({ fields: { measureAd: [] } });
-await submit({ fields: { measureAd: ["yes", "yes"] } });
+await submit({ fields: { measureAd: ["validate", "validate"] } });
 await submit({ fields: { sourcePage: "request-update" } });
 await submit({ fields: { requestType: "Menu/content update" } });
 await submit({ fields: { company: "trap" } });
@@ -88,6 +88,24 @@ await submit({ fields: { contactInfo: "" }, status: 400 });
 stored = mailed = false;
 await submit({ status: 503 });
 stored = true;
+env.FC_ADS_MODE = "local";
+env.VERCEL_ENV = "production";
+for (const path of ["/for-restaurants", "/es/para-restaurantes"]) {
+  const headers = { referer: origin + path + tags };
+  const result = await submit({ headers });
+  assert.equal(result.ok, true);
+  assert.match(record.sourcePage, /Fina Calle QR Menus/);
+  assert.equal(posts.length, 0);
+  await submit({ headers, fields: { measureAd: [] } });
+  assert.equal(record.sourcePage, sourcePage);
+  await submit({ headers: { ...headers, "sec-gpc": "1" } });
+  assert.equal(record.sourcePage, sourcePage);
+}
+await submit();
+assert.doesNotMatch(JSON.stringify(record), /oppref|click\+fixture/);
+assert.equal(posts.length, 0);
+assert.equal(await conversions.reportRestaurantLead({mode: "local"}, Date.now()), "disabled");
+assert.equal(posts.length, 0);
 env.FC_ADS_MODE = "off";
 await submit();
 env.FC_ADS_MODE = "live";
@@ -117,6 +135,10 @@ for (const [saved, emailed] of [[true, true], [false, true], [true, false]]) {
 }
 env.FC_ADS_MODE = "live";
 env.VERCEL_ENV = "production";
+for (const measureAd of ["local", "validate", "yes"]) {
+  await submit({ fields: { measureAd } });
+  assert.equal(record.sourcePage, sourcePage);
+}
 await submit({ count: 1, headers: { referer: page + tags } });
 assert.equal(posts.length, 0);
 assert.match(record.sourcePage, /Fina Calle QR Menus/);

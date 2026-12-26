@@ -1,12 +1,14 @@
 import "server-only";
-import { restaurantCampaign } from "./campaign";
+import { restaurantCampaign, type MeasurementMode } from "./campaign";
 
 const origin = "https://finacalleos.com";
 const paths = new Set(["/for-restaurants", "/es/para-restaurantes"]);
 
-export function measurementEnabled() {
-  return process.env.FC_ADS_MODE === "validate" ||
-    (process.env.FC_ADS_MODE === "live" && process.env.VERCEL_ENV === "production");
+export function measurementMode(): MeasurementMode {
+  const mode = process.env.FC_ADS_MODE;
+  if (mode === "local" || mode === "validate") return mode;
+  if (mode === "live" && process.env.VERCEL_ENV === "production") return "live";
+  return "off";
 }
 
 // Examine only the consent flag, fixed campaign and browser context. Never give
@@ -14,9 +16,11 @@ export function measurementEnabled() {
 export function restaurantMeasurement(
   request: Request, form: FormData, sourcePage: string, requestType: string,
 ) {
-  if (!measurementEnabled() || sourcePage !== "for-restaurants package inquiry" ||
+  const mode = measurementMode();
+  // A tab opened under a previous consent notice cannot opt into a new mode.
+  if (mode === "off" || sourcePage !== "for-restaurants package inquiry" ||
       requestType !== "Question for AMMA" || form.getAll("measureAd").length !== 1 ||
-      form.get("measureAd") !== "yes") return null;
+      form.get("measureAd") !== mode) return null;
   const h = request.headers;
   if (h.get("sec-gpc") === "1" || h.get("dnt") === "1" ||
       /(?:^|;\s*)traffic_internal=1(?:;|$)/.test(h.get("cookie") ?? "")) return null;
@@ -28,18 +32,20 @@ export function restaurantMeasurement(
   const campaign = restaurantCampaign(page.searchParams);
   if (!campaign) return null;
   return {
+    mode,
     source_url: origin + page.pathname,
-    oppref: campaign.get("oppref") ?? undefined,
+    oppref: mode === "local" ? undefined : campaign.get("oppref") ?? undefined,
   };
 }
 
 type Context = NonNullable<ReturnType<typeof restaurantMeasurement>>;
 
 export async function reportRestaurantLead(context: Context, timestamp: number) {
+  if (context.mode === "local" || context.mode !== measurementMode()) return "disabled";
   const pixel = process.env.FC_ADS_PIXEL_ID?.trim();
   const key = process.env.FC_ADS_API_KEY?.trim();
-  if (!measurementEnabled() || !pixel || !key) return "disabled";
-  const validate = process.env.FC_ADS_MODE !== "live";
+  if (!pixel || !key) return "disabled";
+  const validate = context.mode === "validate";
   // No other matching identifiers are collected. A copied link by itself
   // can identify a campaign locally but can't tie a request to either ad.
   if (!validate && !context.oppref) return "no_click_reference";

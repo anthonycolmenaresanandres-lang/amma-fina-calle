@@ -175,7 +175,7 @@ export async function POST(request: Request) {
   ]);
 
   const receipt = requestReceipt(persistResult.persisted, emailResult.sent);
-  if (receipt.ok && measurement) {
+  if (receipt.ok && measurement && measurement.mode !== "local") {
     const confirmedAt = Date.now();
     after(async () => {
       const result = await reportRestaurantLead(measurement, confirmedAt);

@@ -1,5 +1,7 @@
 // The two ads share one destination. Ads Manager matches a genuine click to its ad.
 // A link alone identifies a campaign visit, never a verified paid conversion.
+export type MeasurementMode = "off" | "local" | "validate" | "live";
+
 const tags = {
   utm_source: "chatgpt",
   utm_medium: "paid",
