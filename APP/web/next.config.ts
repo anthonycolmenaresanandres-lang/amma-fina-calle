@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
         destination: "https://bodega-boulevard-arcade.thony.chatgpt.site/",
         permanent: false,
       },
+      {
+        source: "/reino-de-los-cristales",
+        has: [{ type: "host", value: "(?:www[.])?finacalleos[.]com" }],
+        destination: "https://reino-de-los-cristales.thony.chatgpt.site/",
+        permanent: false,
+      },
     ];
   },
   async headers() {
