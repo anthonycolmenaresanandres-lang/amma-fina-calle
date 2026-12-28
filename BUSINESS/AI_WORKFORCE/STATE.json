@@ -1,7 +1,7 @@
 {
   "version": 2,
   "branch": "ops/ai-workforce-state",
-  "last_updated_at": "2026-12-21",
+  "last_updated_at": "2026-12-28",
   "rules": {
     "unknown_is_not_zero": true,
     "no_external_send_without_owner_approval": true,
@@ -256,8 +256,8 @@
     },
     "vbfh_knowledge_agent": {
       "status": "yellow",
-      "last_run_at": "2026-12-21",
-      "note": "Six league deadlines passed; adult late team waitlist policy verified, youth late enrollment/capacity unknown. Youth soccer eligibility wording revised; summer camp 2027 facts and flag opening conflict newly recorded; Lil Blitzers age and Flyers email conflicts newly detected. Seven league/nine class dates and fees reconfirmed, other categories reviewed; holiday closures and imminent undated camp guardrails rechecked. No production changes."
+      "last_run_at": "2026-12-28",
+      "note": "Two findings: Lil Fielders published class days refreshed vs older indexed official copy; Parents Night Out undated dates inconsistent with Friday schedule if interpreted as 2027. Seven winter league and nine class fees/dates unchanged. Jan 1 closure reconfirmed; Dec 31 hours unknown. DaySmart links yielded no live slots or drop-in schedule. No production changes."
     }
   },
   "work_items": [
@@ -568,13 +568,13 @@
       "owner": "VBFH Knowledge Agent",
       "status": "OPEN",
       "severity": "YELLOW",
-      "verified_at": "2026-12-21",
+      "verified_at": "2026-12-28",
       "id": "vbfh-christmas-closure-2026-12-25",
       "fact": "Christmas and New Year's Day holiday closures",
       "old_value": "Regular weekday facility hours 1pm–11pm; recurring closure list previously verified, no date-specific Christmas alert.",
-      "new_value": "Official location page lists Christmas Day and New Year's Day closed; applies Dec 25, 2026 and Jan 1, 2027. Christmas Eve and New Year's Eve special hours not established by this page.",
+      "new_value": "Christmas Day Dec 25, 2026 has passed; recurring New Year's Day closure reconfirmed, applies Jan 1, 2027. Dec 31 special hours not published in location page and no official confirmation found; do not guarantee regular hours.",
       "source": "https://beachfieldhouse.com/location/",
-      "next_action": "Reconfirmed Dec 21: closed Dec 25 and Jan 1; special Eve hours unknown. Voice maintainer to check current holiday guardrail before Dec 24/25 and seek approval for any production changes.",
+      "next_action": "Retire Christmas date-specific guidance; retain Jan 1 closure, reconfirm Dec 31 hours with staff. Owner approval required for production change.",
       "freshness_ttl": "24 hours near holiday",
       "confidence": "high for published holiday closures"
     },
@@ -634,6 +634,34 @@
       "next_action": "Use corroborated staff address jlambson@beachfieldhouse.com or published lils@beachfieldhouse.com; do not assert alternate mailbox works; approval before production edit.",
       "freshness_ttl": "7 days",
       "confidence": "high for discrepancy, mailbox validity unknown"
+    },
+    {
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "verified_at": "2026-12-28",
+      "id": "vbfh-lil-fielders-weekdays-refresh-2026-12-28",
+      "fact": "Lil Fielders winter class days",
+      "old_value": "Older indexed official copy lists Tuesday, Wednesday, Thursday, Friday, Saturday or Sunday; exact prior canonical day list not recorded.",
+      "new_value": "Current official season information and important dates both list Tuesday, Thursday, Saturday, Sunday only. $20/class and winter Dec 8–Feb 28 unchanged. Actual class openings UNKNOWN.",
+      "source": "https://beachfieldhouse.com/activity/lil-fielders/",
+      "freshness_ttl": "7 days; check live class slots before advising",
+      "next_action": "Voice Gateway maintainer prepare weekday correction for owner approval; do not offer Wednesday or Friday as published winter class days.",
+      "confidence": "high for current published days; medium for timing of change"
+    },
+    {
+      "owner": "VBFH Knowledge Agent",
+      "status": "OPEN",
+      "severity": "YELLOW",
+      "verified_at": "2026-12-28",
+      "id": "vbfh-parents-night-out-undated-friday-conflict-2026-12-28",
+      "fact": "Parents Night Out upcoming dates and weekday conflict",
+      "old_value": "Previous state/log reviewed program, but no year-qualified upcoming schedule or date conflict recorded.",
+      "new_value": "Official page describes Friday events and lists January 16 & 23, February 13, March 13 & 27, April 3, May 8, 15 & 22 without years. January 16 and 23, 2027 are Saturdays, inconsistent with stated Fridays if read as upcoming. Actual schedule/year UNKNOWN. Published $25/child, ages 3–12, 6:30–10:30 PM.",
+      "source": "https://beachfieldhouse.com/parents-night-out/",
+      "freshness_ttl": "24 hours before date-specific guidance; 7 days fees",
+      "next_action": "Voice Gateway maintainer withhold upcoming event dates until confirmed by official staff/registration provider; use general program details only after approval.",
+      "confidence": "high for wording and calendar conflict; unknown intended year"
     }
   ],
   "decision_debt": [],
