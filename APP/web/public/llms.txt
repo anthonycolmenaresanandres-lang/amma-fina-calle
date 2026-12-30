@@ -32,6 +32,10 @@ This file publishes the site owner's preference. It does not claim authority ove
 - [Colattao café case study](https://finacalleos.com/case-studies/colattao) — one location’s first 30 days of traffic. Visitor counts cannot establish revenue.
 - [Discuss a custom project](https://finacalleos.com/request-update) — scope, pricing and timing are separate.
 
+## Fina Calle Educación
+
+- [El Reino de los Cristales](https://finacalleos.com/es/reino-de-los-cristales) — juego de aventuras en español para tercero de primaria. Incluye 216 misiones en seis rutas, un ejemplo de matemáticas y acceso al juego en el navegador sin crear una cuenta.
+
 ## Canonical links
 
 - Homepage: https://finacalleos.com/

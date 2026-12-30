@@ -122,4 +122,24 @@ for (const path of [en, es]) {
   const heading = content.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1]?.replace(/<[^>]*>/g, "");
   assert.equal(heading, path === en ? "Your menu, one scan away." : "Tu menú, a un solo escaneo.");
 }
+
+const kingdom = "/es/reino-de-los-cristales";
+assert.ok(pages.has(kingdom), "Missing Spanish game in public sitemap");
+const gameTitle = "El Reino de los Cristales";
+const game = schema(kingdom, "VideoGame");
+assert.equal(game.name, gameTitle);
+assert.equal(game.inLanguage, "es");
+assert.equal(game.publisher["@id"], company["@id"]);
+assert.equal(game.potentialAction.target, "https://reino-de-los-cristales.thony.chatgpt.site/");
+const landing = checkArtwork(kingdom, ["/assets/cristales/kingdom.webp", "/assets/cristales/lua.svg", "/assets/cristales/mapa.jpg"]);
+assert.match(landing, /<main lang="es"/);
+const mobile = "/assets/cristales/kingdom-mobile.webp";
+assert.ok(landing.toLowerCase().includes(`srcset="${mobile}"`) && statSync(join("public", mobile)).size > 0);
+assert.ok(landing.includes(`href="${game.potentialAction.target}"`));
+assert.ok(home.includes(`href="${kingdom}"`) && plain("/").includes(gameTitle));
+assert.ok(readFileSync("public/llms.txt", "utf8").includes(game.url));
+for (const fact of [game.name, "216 misiones", "tercero de primaria", "235 gemas", "Jugar ahora"]) {
+  assert.ok(plain(kingdom).includes(fact), "Missing game information: " + fact);
+}
+
 console.log("Launch checks passed for", urls.length, "public URLs, original art, motion hooks, sitemaps and both restaurant languages.");
