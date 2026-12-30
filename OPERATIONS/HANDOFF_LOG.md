@@ -1,5 +1,13 @@
 # Handoff Log - canonical cross-agent check-in / check-out
 
+## 2026-12-29 OUT · El Reino de los Cristales
+
+Prepared /es/reino-de-los-cristales with the original landscape and portrait art, Lúa’s map pose and idle motion, local fonts, a map capture and a 235-gem exercise. Linked the page from playable releases, sitemap and llms.txt. Retained the existing play shortcut. No game changes or new terms. Targeted lint, production build, discovery checks, keyboard, pause, reduced motion and script-free page checks passed. Confirmed the public game opens from both phone and desktop layouts. Checked the crest transition, café images, sample menu and bilingual restaurant pages. Verify live URLs after CI and release. Record unbranded search results separately from guided checks in the private task result.
+
+## 2026-12-29 IN · El Reino de los Cristales
+
+Start from #387 in a separate cloud worktree. Anthony authorized publishing the Spanish landing page and linking it from the homepage and marketing sitemap. Retain the direct-play route. Check the original game art, controls and learning example, then test signed out and run a separate blind search after release.
+
 ## 2026-12-26 OUT - website tracking installation
 
 The two approved ads, their group and their shared campaign remain paused. A website-only deployment can use FC_ADS_MODE=local. It tags consented inquiries with the shared source, drops click references and schedules no vendor reporting. A new mode requires fresh consent. Offline traffic tests, owner intake regressions, lint, the build and ten intercepted browser scenarios passed. Untagged forms match previous 390px and 1280px captures in both languages. No real form submissions. External reporting still needs a website source, event linkage, server credentials and separate verification. No public offer or design change requiring a new blind discovery test.

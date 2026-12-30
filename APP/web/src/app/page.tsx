@@ -150,6 +150,14 @@ function GamesShowcase() {
             <ExternalLink href={game.href}>Play {game.title}</ExternalLink>
           </li>
         ))}
+        <li className={styles.gameCard} lang="es">
+          <p className={styles.label}>Aventura educativa · Español</p>
+          <h4 translate="no">El Reino de los Cristales</h4>
+          <p className={styles.gameDescription}>Practica matemáticas y más con Lúa en 216 misiones para tercero de primaria.</p>
+          <Link className={styles.row} href="/es/reino-de-los-cristales">
+            Explorar El Reino de los Cristales <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </li>
       </ul>
       <h3 className={styles.catalogueGroup}>In development</h3>
       <p className={styles.catalogueNote}>A look at what we’re working on. These builds are not open for public play yet.</p>

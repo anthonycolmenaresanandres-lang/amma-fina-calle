@@ -1,5 +1,9 @@
 # Codex Queue - canonical live queue
 
+## [x] El Reino de los Cristales · 2026-12-29
+
+Anthony requested a live Spanish discovery page, the homepage link, the root sitemap entry and a blind discovery test. Preserve the existing play redirect, art, motion, menu and game. Release through a checked web PR. No changes to game data, accounts, ads or billing.
+
 ## [x] Fina Calle website tracking installation – 2026-12-26
 
 Finish restaurant campaign measurement. Scope the website change to consented source attribution for the two existing restaurant ads. Keep all ads paused. No credential access, new billing, customer submissions or activation of external reporting.
