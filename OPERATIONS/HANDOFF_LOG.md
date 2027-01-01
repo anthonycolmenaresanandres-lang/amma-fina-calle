@@ -1,5 +1,13 @@
 # Handoff Log - canonical cross-agent check-in / check-out
 
+## 2027-01-01 OUT · Spanish restaurant page title
+
+Updated the shared Spanish document, Open Graph and Twitter title. Targeted lint, production build and discovery checks passed. Both restaurant pages kept their original main content and links. Phone and desktop reference captures include the crest transition and reduced-motion fallback. Check the released URL, compare the captures and record the blind Spanish test in the private task result.
+
+## 2027-01-01 IN · Spanish restaurant page title
+
+Anthony authorized the Spanish metadata change and production release from #388. Keep the existing page, graphics, animations, terms and inquiry flow. Compare phone and desktop captures and evaluate discovery independently.
+
 ## 2026-12-29 OUT · El Reino de los Cristales
 
 Prepared /es/reino-de-los-cristales with the original landscape and portrait art, Lúa’s map pose and idle motion, local fonts, a map capture and a 235-gem exercise. Linked the page from playable releases, sitemap and llms.txt. Retained the existing play shortcut. No game changes or new terms. Targeted lint, production build, discovery checks, keyboard, pause, reduced motion and script-free page checks passed. Confirmed the public game opens from both phone and desktop layouts. Checked the crest transition, café images, sample menu and bilingual restaurant pages. Verify live URLs after CI and release. Record unbranded search results separately from guided checks in the private task result.

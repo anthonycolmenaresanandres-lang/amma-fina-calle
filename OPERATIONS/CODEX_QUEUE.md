@@ -1,5 +1,9 @@
 # Codex Queue - canonical live queue
 
+## [x] Spanish restaurant page title · 2027-01-01
+
+Publish the approved Spanish title for the editable café QR menu and guest game in Virginia Beach. Keep the existing artwork and motion. Compare signed-out pages and repeat the unbranded Spanish buyer test after release.
+
 ## [x] El Reino de los Cristales · 2026-12-29
 
 Anthony requested a live Spanish discovery page, the homepage link, the root sitemap entry and a blind discovery test. Preserve the existing play redirect, art, motion, menu and game. Release through a checked web PR. No changes to game data, accounts, ads or billing.
