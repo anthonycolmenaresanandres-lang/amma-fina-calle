@@ -44,7 +44,7 @@ const summaries = {
     action: "Request the plan in writing",
   },
   es: {
-    title: "Menú QR para restaurantes en Virginia Beach | Fina Calle",
+    title: "Menú QR editable con juego para cafeterías en Virginia Beach | Fina Calle",
     description: `Creamos y alojamos tu menú digital con un juego. Tras la configuración, cambia precios sin reimprimir el código QR. Desde ${prices.es}.`,
     service: "Menú digital con código QR y un juego para restaurantes y cafeterías",
     terms: "Antes de que decidas, recibirás por escrito los detalles de la configuración, los plazos, los límites de los cambios y las condiciones de cobro recurrente.",
